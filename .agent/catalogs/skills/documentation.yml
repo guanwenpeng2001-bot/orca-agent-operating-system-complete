@@ -1,0 +1,6 @@
+id: skill-category.documentation
+known_source_assets: [skill.obra.writing-plans, skill.openai.gh-address-comments]
+granular_uses: [reviewable implementation plans, PR feedback handoff and fix preparation]
+inheritable_roles: [program-coordinator, professional-coordinator, solution-architect, code-review-coordinator]
+dependencies_installation: Requires task brief/repository context and GitHub access for PR feedback; install source folders as documented.
+runtime_verification: Required.

@@ -1,0 +1,27 @@
+id: workflow.backend-delivery
+title: 后端专业交付
+trigger: 总控派发服务/业务逻辑范围，且所需公共契约已经可用
+owner: blueprint.backend-coordinator
+states:
+  plan:
+    input: [总控交接, 已批准契约, 专业基线]
+    actions: [划分服务、业务规则、迁移和测试任务，分配模块所有权]
+    output: [后端任务计划]
+    success: task_cycle
+  task_cycle:
+    actions: [每个任务孩子依序实施, 审查, 测试, 按需安全]
+    output: [任务质量证据]
+    quality_gate: [契约、错误处理、数据边界和相关测试通过]
+    success: integrate
+    failure: task_cycle
+  integrate:
+    actions: [整合孩子, 验证服务间调用、迁移和日志/错误行为]
+    output: [后端专业集成报告]
+    success: handoff
+    failure: task_cycle
+  handoff:
+    actions: [回交总控]
+    output: [整合分支与风险说明]
+    success: complete
+human_pause: 生产数据、外部凭据、不可逆操作或服务权限变更时暂停
+downstream: [workflow.integration]

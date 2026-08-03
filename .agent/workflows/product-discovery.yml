@@ -1,0 +1,27 @@
+id: workflow.product-discovery
+title: 产品发现与技术调研
+trigger: 总控需要澄清需求、比较方案或收集可复用证据
+owner: blueprint.product-discovery
+states:
+  question:
+    input: [任务入口, 决策问题, 范围限制]
+    actions: [列出待证实问题、来源标准和交付期限]
+    output: [调研计划]
+    success: evidence
+  evidence:
+    actions: [收集需求、官方资料、可信项目与许可证信息, 区分事实和推断]
+    output: [来源清单, 候选比较]
+    success: recommendation
+    failure: question
+  recommendation:
+    actions: [形成建议、假设、风险和开放问题]
+    output: [调研报告]
+    quality_gate: [来源可追溯, 没有未标记推断]
+    success: handoff
+  handoff:
+    actions: [交给总控或架构顾问]
+    output: [决策请求]
+    success: complete
+rollback: 资料不足或冲突时回到question；不得以调研身份修改业务代码
+human_pause: 涉及预算、供应商或范围取舍时暂停等待人工
+downstream: [workflow.architecture-planning, workflow.program-coordination]

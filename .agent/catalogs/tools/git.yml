@@ -1,0 +1,6 @@
+id: tool-category.git
+known_source_assets: [tool.git-worktree, tool.review-aggregator-reviewdog]
+granular_uses: [branch/worktree lifecycle, diffs, commits, merge preparation, review output aggregation]
+inheritable_roles: [program-coordinator, specialty-coordinator, implementation-engineer, code-reviewer, release-engineer]
+dependencies_installation: Git client and repository access; reviewdog additionally needs analysis tools and platform credentials for remote comments.
+runtime_verification: Required; Git state and remote rights are task-specific.

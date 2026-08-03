@@ -1,0 +1,6 @@
+id: inherit.code-implementation
+purpose: 将任务合同变成最小可验证实现
+behaviors: [遵守契约, 最小修改, 补充必要测试, 自测, 完整交接]
+output_contract: [代码变更, 自测结果, 未解决项]
+failure_handling: 契约冲突或范围扩大时停止并升级。
+applicable_roles: [implementation-engineer]

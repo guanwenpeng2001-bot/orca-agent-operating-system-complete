@@ -1,0 +1,6 @@
+id: model-category.coding
+known_source_assets: [model.openai.gpt-5-6-terra, model.openai.gpt-5-4, model.openai.gpt-5-3-codex, model.anthropic.claude-sonnet, model.deepseek.v4-flash, model.google.gemini-3, model.github.mai-codex]
+granular_uses: [feature implementation, refactoring, backend/frontend development, test-supported changes]
+inheritable_roles: [implementation-engineer, frontend-implementer, backend-implementer, professional-coordinator]
+dependencies_installation: Requires a compatible agent host and its active model entitlement/configuration.
+runtime_verification: Required.

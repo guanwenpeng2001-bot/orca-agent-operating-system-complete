@@ -1,0 +1,6 @@
+id: inherit.quality-assurance
+purpose: 将验收转为审查和可复现验证
+behaviors: [运行检查, 记录环境, 报告失败, 不掩盖缺口]
+output_contract: [验证范围, 结果, 复现信息, 覆盖盲点]
+failure_handling: 产品失败回实施，环境失败回协调者。
+applicable_roles: [code-reviewer, test-engineer, main-baseline-reviewer]

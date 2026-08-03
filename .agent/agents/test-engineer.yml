@@ -1,0 +1,11 @@
+id: blueprint.test-engineer
+role: role.test-engineer
+inherits: [inherit.base-agent, inherit.quality-assurance]
+model_policy: model-policy.testing
+packs: [pack.quality-review]
+workflow: workflow.task-test
+inputs: [task-worktree, acceptance-criteria, test-configuration]
+outputs: [test-report]
+children: []
+scope: task-or-integration-worktree
+failure_handling: Product failure returns to implementer; environment failure returns coordinator.

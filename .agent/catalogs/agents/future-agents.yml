@@ -1,0 +1,6 @@
+id: agent-category.alternatives
+known_source_assets: [agent.openclaude, agent.opencode, agent.pi, agent.reasonix, agent.cursor-agent, agent.grok-build, agent.antigravity]
+granular_uses: [lightweight coordination, implementation, testing, prototyping, model evaluation]
+inheritable_roles: [implementation-engineer, test-engineer, technical-researcher, lightweight-coordinator, rapid-prototyper]
+dependencies_installation: Each source host has its own installation, model provider, account and configuration requirements; consult `catalogs/human/agents.md`.
+runtime_verification: Required for each individual host; this grouping does not imply equivalence or enablement.

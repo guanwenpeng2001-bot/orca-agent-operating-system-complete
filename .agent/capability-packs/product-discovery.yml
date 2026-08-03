@@ -1,0 +1,7 @@
+id: pack.product-discovery
+purpose: 澄清需求并收集可核验证据
+inherits: [inherit.base-agent, inherit.read-only-analysis]
+assets: [skill.obra.writing-plans, context7-upstash, firecrawl-official, github-official, tool.search-ripgrep]
+load_order: [existing-material, official-docs, external-evidence, report]
+outputs: [requirements-clarification, research-report]
+roles: [product-manager, technical-researcher, program-coordinator]

@@ -1,0 +1,6 @@
+id: model-category.review
+known_source_assets: [model.anthropic.claude-sonnet, model.anthropic.claude-opus, model.openai.gpt-5-6-terra, model.openai.gpt-5-3-codex, model.deepseek.v4-pro, model.zhipu.glm-5]
+granular_uses: [code review, security review, main baseline review, long diff analysis]
+inheritable_roles: [code-reviewer, security-reviewer, main-baseline-reviewer, integration-reviewer]
+dependencies_installation: Requires a compatible agent host and its currently available review-capable model.
+runtime_verification: Required; capability is a policy fit, not a benchmark guarantee.

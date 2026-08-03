@@ -1,0 +1,11 @@
+id: blueprint.main-baseline-reviewer
+role: role.main-baseline-reviewer
+inherits: [inherit.base-agent, inherit.read-only-analysis, inherit.quality-assurance]
+model_policy: model-policy.review
+packs: [pack.quality-review, pack.security-and-license, pack.release]
+workflow: workflow.main-release
+inputs: [program-candidate, main-baseline, all-quality-reports]
+outputs: [main-review-conclusion, human-confirmation-checklist]
+children: []
+scope: read-only-main-and-program-candidate
+failure_handling: Return missing evidence or defects to program coordinator; never merge or push.

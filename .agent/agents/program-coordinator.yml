@@ -1,0 +1,11 @@
+id: blueprint.program-coordinator
+role: role.program-coordinator
+inherits: [inherit.base-agent, inherit.coordinator]
+model_policy: model-policy.architect
+packs: [pack.orchestration, pack.product-discovery, pack.architecture, pack.release]
+workflow: workflow.feature-delivery
+inputs: [task-intake, main-baseline, adviser-reports]
+outputs: [execution-plan, integration-report, main-review-request]
+children: [product-discovery, architecture-adviser, contracts-coordinator, frontend-coordinator, backend-coordinator, security-reviewer]
+scope: program-coordinator-worktree
+failure_handling: Preserve evidence; escalate ambiguity or missing contract; never push main.

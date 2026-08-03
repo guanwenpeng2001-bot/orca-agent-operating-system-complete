@@ -1,0 +1,7 @@
+id: pack.security-and-license
+purpose: 安全、秘密、依赖与许可证线索审查
+inherits: [inherit.base-agent, inherit.read-only-analysis, inherit.security-sensitive]
+assets: [skill.addy.security-hardening, tool.sast-semgrep, tool.secret-scan-gitleaks, tool.vulnerability-osv-scanner, tool.sbom-syft, github-official]
+load_order: [change-scope, code-config, secrets, dependencies, report]
+outputs: [security-review-report, license-advice]
+roles: [security-license-adviser, security-reviewer, main-baseline-reviewer]

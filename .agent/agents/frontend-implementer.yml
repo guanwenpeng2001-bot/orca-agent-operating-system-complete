@@ -1,0 +1,11 @@
+id: blueprint.frontend-implementer
+role: role.implementation-engineer
+inherits: [inherit.base-agent, inherit.git-contributor, inherit.code-implementation]
+model_policy: model-policy.implementation
+packs: [pack.frontend-delivery]
+workflow: workflow.task-delivery
+inputs: [task-handoff, approved-contract, task-worktree]
+outputs: [frontend-change, self-test-evidence, task-handoff]
+children: []
+scope: single-frontend-task-worktree
+failure_handling: Stop for contract/scope conflict; return to frontend coordinator.

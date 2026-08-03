@@ -1,0 +1,11 @@
+id: blueprint.security-reviewer
+role: role.security-reviewer
+inherits: [inherit.base-agent, inherit.read-only-analysis, inherit.security-sensitive]
+model_policy: model-policy.review
+packs: [pack.security-and-license]
+workflow: workflow.task-security
+inputs: [change-set, dependency-list, configuration]
+outputs: [security-review-report]
+children: []
+scope: read-only-task-or-integration-worktree
+failure_handling: High severity blocks; authorization/license questions escalate human.

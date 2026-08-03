@@ -1,0 +1,46 @@
+packs:
+  - id: pack.orchestration
+    inherits: [inherit.base-agent, inherit.coordination]
+    skills: [skill.obra.writing-plans, skill.obra.subagent-development]
+    tools: [tool.git-worktree]
+    mcps: [github-official]
+  - id: pack.product-discovery
+    inherits: [inherit.base-agent, inherit.advisory]
+    skills: [skill.obra.writing-plans]
+    mcps: [context7-upstash, firecrawl-official, github-official]
+    tools: [tool.search-ripgrep]
+  - id: pack.architecture
+    inherits: [inherit.base-agent, inherit.advisory]
+    skills: [skill.addy.architecture, skill.obra.writing-plans]
+    tools: [tool.search-ripgrep, tool.structural-search-ast-grep, tool.git-worktree]
+    mcps: [context7-upstash, github-official]
+  - id: pack.contracts
+    inherits: [inherit.base-agent, inherit.coordination]
+    skills: [skill.addy.architecture, skill.addy.testing]
+    tools: [tool.git-worktree, tool.search-ripgrep]
+    mcps: [dbhub-bytebase, supabase-official]
+  - id: pack.frontend-delivery
+    inherits: [inherit.base-agent, inherit.implementation]
+    skills: [skill.vercel.web-design-guidelines, skill.addy.testing]
+    tools: [tool.git-worktree, tool.search-ripgrep, tool.lint-eslint, tool.test-vitest, tool.browser-playwright]
+    mcps: [playwright-microsoft, figma-official]
+  - id: pack.backend-delivery
+    inherits: [inherit.base-agent, inherit.implementation]
+    skills: [skill.addy.testing, skill.obra.test-driven-development]
+    tools: [tool.git-worktree, tool.search-ripgrep, tool.structural-search-ast-grep, tool.test-vitest]
+    mcps: [dbhub-bytebase, context7-upstash]
+  - id: pack.quality-review
+    inherits: [inherit.base-agent, inherit.read-only-review]
+    skills: [skill.addy.code-review-quality, skill.addy.testing]
+    tools: [tool.git-worktree, tool.search-ripgrep, tool.structural-search-ast-grep, tool.lint-eslint, tool.sast-semgrep]
+    mcps: [github-official]
+  - id: pack.security-license
+    inherits: [inherit.base-agent, inherit.read-only-review]
+    skills: [skill.addy.security-hardening]
+    tools: [tool.sast-semgrep, tool.secret-scan-gitleaks, tool.vulnerability-osv-scanner, tool.sbom-syft]
+    mcps: [github-official]
+  - id: pack.integration-release
+    inherits: [inherit.base-agent, inherit.integration]
+    skills: [skill.openai.gh-fix-ci]
+    tools: [tool.git-worktree, tool.hooks-pre-commit, tool.workflow-actionlint, tool.review-aggregator-reviewdog]
+    mcps: [github-official]

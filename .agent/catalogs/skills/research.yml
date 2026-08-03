@@ -1,0 +1,6 @@
+id: skill-category.research
+known_source_assets: [skill.addy.architecture, skill.obra.writing-plans, skill.huggingface.hf-cli]
+granular_uses: [architecture assessment, technical option analysis, ML/data research]
+inheritable_roles: [solution-architect, program-coordinator, technical-researcher, ml-researcher]
+dependencies_installation: Requires repository/design context or corresponding CLI; use cited source installation instructions.
+runtime_verification: Required.

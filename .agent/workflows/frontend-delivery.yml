@@ -1,0 +1,27 @@
+id: workflow.frontend-delivery
+title: 前端专业交付
+trigger: 总控派发前端范围，且所需公共契约已经可用
+owner: blueprint.frontend-coordinator
+states:
+  plan:
+    input: [总控交接, 已批准契约, 专业基线]
+    actions: [划分页面、组件、状态和验证任务，标记共享文件所有者]
+    output: [前端任务计划]
+    success: task_cycle
+  task_cycle:
+    actions: [每个任务孩子依序实施, 审查, 测试, 按需安全]
+    output: [任务质量证据]
+    quality_gate: [验收、可访问性/交互验证和相关测试通过]
+    success: integrate
+    failure: task_cycle
+  integrate:
+    actions: [整合孩子, 验证页面间流程和契约消费]
+    output: [前端专业集成报告]
+    success: handoff
+    failure: task_cycle
+  handoff:
+    actions: [回交总控]
+    output: [整合分支与风险说明]
+    success: complete
+human_pause: 设计目标、账号登录态或外部服务授权需要人工提供时暂停
+downstream: [workflow.integration]

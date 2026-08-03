@@ -1,0 +1,6 @@
+id: model-policy.review
+primary: {agent: agent.github-copilot-cli, model: model.anthropic.claude-sonnet, reasoning: high}
+fallback: {agent: agent.codex, model: model.openai.gpt-5-6-terra, reasoning: high}
+selection: 独立、证据驱动的差异审查优先。
+switch_rule: 失败时保留只读范围和发现；不得将未审查标成通过。
+roles: [code-reviewer, security-reviewer, main-baseline-reviewer]

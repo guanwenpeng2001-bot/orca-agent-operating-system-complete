@@ -1,0 +1,6 @@
+id: skill-category.git-and-worktrees
+known_source_assets: [skill.openai.gh-fix-ci, skill.openai.gh-address-comments, skill.microsoft.github-actions-debugging]
+granular_uses: [CI diagnosis, PR feedback triage, GitHub workflow debugging]
+inheritable_roles: [ci-specialist, release-engineer, main-baseline-reviewer, code-review-coordinator]
+dependencies_installation: Requires GitHub CLI/access as described by each source; install individual skill folders using their documented method.
+runtime_verification: Required; repository and Actions access depend on the active host/account.

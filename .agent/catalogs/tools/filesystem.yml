@@ -1,0 +1,6 @@
+id: tool-category.filesystem
+known_source_assets: [tool.search-ripgrep, tool.structural-search-ast-grep]
+granular_uses: [text/regex search, structural code search, repository inspection]
+inheritable_roles: [technical-researcher, solution-architect, implementation-engineer, code-reviewer]
+dependencies_installation: Native executable or package installation as documented by each source.
+runtime_verification: Required; working directory and ignored-file behavior affect findings.

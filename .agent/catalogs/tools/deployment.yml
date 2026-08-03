@@ -1,0 +1,6 @@
+id: tool-category.deployment
+known_source_assets: [tool.workflow-actionlint, tool.review-aggregator-reviewdog, tool.vulnerability-osv-scanner, tool.sbom-syft]
+granular_uses: [workflow linting, quality-result aggregation, dependency vulnerability and SBOM checks]
+inheritable_roles: [ci-reviewer, release-engineer, security-reviewer, main-baseline-reviewer]
+dependencies_installation: Native executable/container installation and project CI/dependency manifests are required.
+runtime_verification: Required; no deployment credential or CI integration is assumed.

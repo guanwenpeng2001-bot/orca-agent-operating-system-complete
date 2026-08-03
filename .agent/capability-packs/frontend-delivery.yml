@@ -1,0 +1,7 @@
+id: pack.frontend-delivery
+purpose: 前端实现、静态检查和浏览器验证
+inherits: [inherit.base-agent, inherit.git-contributor, inherit.code-implementation, inherit.quality-assurance]
+assets: [skill.vercel.web-design-guidelines, skill.addy.testing, tool.git-worktree, tool.search-ripgrep, tool.lint-eslint, tool.test-vitest, tool.browser-playwright, playwright-microsoft, figma-official]
+load_order: [contract, existing-ui, implementation, lint-unit, browser-validation]
+outputs: [frontend-change, test-evidence, handoff]
+roles: [frontend-coordinator, implementation-engineer, test-engineer]

@@ -1,0 +1,6 @@
+id: skill-category.database
+known_source_assets: [skill.huggingface.hf-cli]
+granular_uses: [ML model/data repository and dataset operations; not a general database migration skill]
+inheritable_roles: [ml-researcher, model-data-engineer, technical-researcher]
+dependencies_installation: Requires Hugging Face CLI and credentials where protected resources are involved; install only the cited folder.
+runtime_verification: General relational-database skill is not present in the source catalog; select database MCP/tool separately and verify at runtime.

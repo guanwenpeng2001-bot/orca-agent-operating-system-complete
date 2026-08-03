@@ -1,0 +1,25 @@
+branch_policy:
+  stable_branch: master
+  development_baseline: main
+  hierarchy: [main, program, specialist, task]
+  rules:
+    - 每个工作树只承载一个分支和一个明确责任
+    - 任务分支从其专业协调者当前基线创建
+    - 专业协调者只整合已通过任务级质量门的成果
+    - 总控只整合专业协调者的集成结果
+    - main只接收总控整合结果并经过main基线审查和人工确认
+    - 孩子分支不自动同步父分支后续提交；需要时由协调者显式合并或变基
+quality_gates:
+  task: [implementation-handoff, code-review, test-report, security-review-when-applicable]
+  specialist: [all-task-gates-passed, domain-integration-report]
+  program: [cross-module-integration, regression-result, main-baseline-review]
+  human: [final-confirmation-before-github]
+handoff_policy:
+  required_fields: [scope, baseline, changed-files-or-findings, validation, unresolved-items, next-owner]
+  format: templates/task-handoff.md
+external_code_policy:
+  rules: [record-source, verify-license, prefer-dependencies-or-small-reviewed-excerpts, do-not-copy-unknown-code]
+runtime_policy:
+  local: [repository-management, local-development, local-review]
+  codespaces: [isolated-build-test, remote-development, parallel-worktrees]
+  note: 真实能力是否可调用以启动时环境核验为准

@@ -1,0 +1,26 @@
+id: workflow.architecture-planning
+title: 架构规划
+trigger: 总控已获得需求与调研，需要确定模块、依赖和迁移策略
+owner: blueprint.architecture-adviser
+states:
+  assess:
+    input: [需求澄清, 调研报告, main基线]
+    actions: [分析现有模块、数据流、约束和风险]
+    output: [现状评估]
+    success: options
+  options:
+    actions: [比较候选架构, 明确模块边界、公共契约、并发与回退]
+    output: [架构决策草案]
+    success: approval
+  approval:
+    actions: [总控确认决策与专业协调者划分]
+    output: [批准的架构决策, 派发计划]
+    quality_gate: [接口/数据/权限所有者明确, 依赖顺序可执行]
+    success: handoff
+    failure: assess
+  handoff:
+    actions: [交给总控和契约协调者]
+    output: [契约与专业任务交接]
+    success: complete
+human_pause: 架构改变范围、成本或不可逆迁移时等待人工
+downstream: [workflow.contracts-delivery, workflow.program-coordination]

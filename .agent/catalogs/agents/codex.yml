@@ -1,0 +1,6 @@
+id: agent-category.codex
+known_source_assets: [agent.codex]
+granular_uses: [program coordination, architecture, specialist coordination, implementation, review, testing]
+inheritable_roles: [program-coordinator, solution-architect, professional-coordinator, implementation-engineer, code-reviewer, test-engineer]
+dependencies_installation: Desktop/CLI host and account/service configuration as documented by its host.
+runtime_verification: The catalog reflects a user-provided snapshot; available models and settings must be checked in the active session.

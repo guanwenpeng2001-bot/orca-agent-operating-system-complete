@@ -1,0 +1,6 @@
+id: model-category.reasoning
+known_source_assets: [model.openai.gpt-5-6-sol, model.anthropic.claude-opus, model.anthropic.claude-fable, model.deepseek.reasoner, model.deepseek.v4-pro, model.xai.grok-4-5]
+granular_uses: [program coordination, architecture, cross-module decisions, complex diagnosis]
+inheritable_roles: [program-coordinator, solution-architect, main-baseline-reviewer, technical-researcher]
+dependencies_installation: Requires a compatible listed agent host plus its account/subscription/provider configuration.
+runtime_verification: Required; context, thinking levels and availability differ by host.

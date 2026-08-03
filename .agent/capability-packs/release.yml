@@ -1,0 +1,7 @@
+id: pack.release
+purpose: 集成质量证据和发布前检查
+inherits: [inherit.base-agent, inherit.quality-assurance]
+assets: [skill.openai.gh-fix-ci, tool.git-worktree, tool.hooks-pre-commit, tool.workflow-actionlint, tool.review-aggregator-reviewdog, github-official]
+load_order: [integrated-diff, checks, ci-evidence, release-report]
+outputs: [integration-report, release-checklist]
+roles: [program-coordinator, main-baseline-reviewer, test-engineer]

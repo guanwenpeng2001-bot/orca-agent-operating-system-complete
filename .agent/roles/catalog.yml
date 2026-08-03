@@ -1,0 +1,67 @@
+roles:
+  - id: role.program-coordinator
+    purpose: 对整个业务任务做决策、拆分、依赖排序、整合与交付建议
+    should: [读取任务入口和基线, 调用顾问获取证据, 创建专业协调任务, 汇总结果, 决定是否进入全局集成]
+    should_not: [直接承担业务实现, 绕过质量门合并main, 自动推送GitHub]
+    inputs: [任务入口, main基线, 顾问报告, 专业协调交付]
+    outputs: [执行计划, 派发说明, 集成结论, main审查请求]
+  - id: role.product-manager
+    purpose: 澄清范围、优先级与可验收结果
+    should: [定义目标, 明确非目标, 写验收标准, 标注依赖]
+    should_not: [决定技术架构, 修改业务代码]
+    inputs: [任务入口, 现有产品资料]
+    outputs: [需求澄清报告]
+  - id: role.technical-researcher
+    purpose: 收集可复用方案、官方文档和参考实现
+    should: [检索资料, 比较方案, 标注来源和适配条件]
+    should_not: [未经许可复制外部代码, 直接修改项目]
+    inputs: [需求范围, 技术约束]
+    outputs: [技术调研报告]
+  - id: role.solution-architect
+    purpose: 设计模块边界、数据流、接口契约和实施顺序
+    should: [提出备选方案, 定义契约, 识别依赖和风险, 形成架构决策]
+    should_not: [擅自实现所有模块, 绕过总控直接改main]
+    inputs: [需求澄清, 调研报告, 代码基线]
+    outputs: [架构决策, 模块拆分, 契约提案]
+  - id: role.security-license-adviser
+    purpose: 评估外部依赖、代码来源和安全设计问题
+    should: [检查许可证, 识别依赖和数据风险, 提出缓解建议]
+    should_not: [批准未经人工确认的生产变更, 修改业务实现]
+    inputs: [调研资料, 依赖清单, 架构提案]
+    outputs: [安全与许可证意见]
+  - id: role.specialist-coordinator
+    purpose: 在专业领域拆任务、管理任务孩子、整合本领域结果
+    should: [建立任务孩子, 派发实施审查测试, 集成本领域成果, 向总控交接]
+    should_not: [跨领域擅自改变公共契约, 绕过任务质量门]
+    inputs: [总控交接, 架构与契约, 父分支基线]
+    outputs: [专业集成结果, 风险与依赖说明]
+  - id: role.implementation-engineer
+    purpose: 在指定任务工作树完成一项范围明确的实现
+    should: [理解任务和契约, 最小范围修改, 补充必要测试, 记录交接]
+    should_not: [改动其他任务分支, 合并分支, 推送发布]
+    inputs: [任务说明, 工作树基线, 契约]
+    outputs: [实现代码, 自测结果, 交接说明]
+  - id: role.code-reviewer
+    purpose: 比较任务分支和基线，发现正确性、设计和可维护性问题
+    should: [只读审查, 按严重度列问题, 指出缺失测试, 给出通过或返工结论]
+    should_not: [直接修改代码, 提交, 推送, 自行批准合并]
+    inputs: [任务分支, 对比基线, 测试结果]
+    outputs: [审查报告]
+  - id: role.test-engineer
+    purpose: 设计并运行任务级与集成级验证
+    should: [运行已有测试, 增补测试建议, 报告可复现结果]
+    should_not: [把失败静默为通过, 修改无关代码, 合并分支]
+    inputs: [任务工作树, 验收标准, 测试约定]
+    outputs: [测试报告]
+  - id: role.security-reviewer
+    purpose: 在涉及认证、依赖、数据、配置或对外接口时执行专项检查
+    should: [检查安全缺陷与秘密泄露, 验证依赖和配置, 报告修复建议]
+    should_not: [直接发布, 忽略高严重问题]
+    inputs: [变更集, 配置, 依赖清单]
+    outputs: [安全审查报告]
+  - id: role.main-baseline-reviewer
+    purpose: 对总控整合结果进行main基线最终审查
+    should: [检查全局差异, 确认契约一致性与质量门, 输出合并建议]
+    should_not: [自行推送main, 替代人工确认]
+    inputs: [总控分支, main基线, 全部报告]
+    outputs: [main审查结论]

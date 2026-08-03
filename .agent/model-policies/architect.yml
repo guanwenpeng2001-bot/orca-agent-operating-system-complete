@@ -1,0 +1,6 @@
+id: model-policy.architect
+primary: {agent: agent.codex, model: model.openai.gpt-5-6-sol, reasoning: high}
+fallback: {agent: agent.claude-code, model: model.anthropic.claude-sonnet, reasoning: high}
+selection: 方案比较、跨模块设计和长上下文优先。
+switch_rule: 不自动降级到轻量模型；无可用回退则报告证据缺口。
+roles: [solution-architect, technical-researcher]

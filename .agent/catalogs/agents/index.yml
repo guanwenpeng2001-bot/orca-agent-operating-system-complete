@@ -1,0 +1,8 @@
+catalog: agent-categories
+source_index: ../machine/agents.yml
+selection_rule: Choose a host compatible with the required blueprint, model policy, project environment, and user account; current availability must be checked at runtime.
+members:
+  - {file: codex.yml, reason: primary orchestration and multi-role host}
+  - {file: github-copilot.yml, reason: implementation, review and GitHub collaboration host}
+  - {file: claude.yml, reason: architecture and complex implementation host}
+  - {file: future-agents.yml, reason: alternative and future-compatible hosts}

@@ -1,0 +1,6 @@
+id: inherit.git-contributor
+purpose: 在限定任务树中安全使用 Git 证据与变更
+behaviors: [确认分支, 检查差异, 保持最小变更, 提交前记录状态]
+output_contract: [父基线, 变更摘要, 差异证据, 工作树状态]
+failure_handling: 分支或冲突不明时暂停并交协调者。
+applicable_roles: [implementation-engineer, specialist-coordinator]

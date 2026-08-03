@@ -1,0 +1,25 @@
+policies:
+  - id: model-policy.program
+    primary: {agent: agent.codex, model: model.openai.gpt-5-6-sol, reasoning: high}
+    fallback: {agent: agent.claude-code, model: model.anthropic.claude-opus, reasoning: high}
+    use_for: [总控决策, 架构整合, main基线审查]
+  - id: model-policy.architecture
+    primary: {agent: agent.codex, model: model.openai.gpt-5-6-sol, reasoning: high}
+    fallback: {agent: agent.claude-code, model: model.anthropic.claude-sonnet, reasoning: high}
+    use_for: [架构决策, 跨模块设计, 复杂代码评估]
+  - id: model-policy.coordination
+    primary: {agent: agent.codex, model: model.openai.gpt-5-6-terra, reasoning: high}
+    fallback: {agent: agent.claude-code, model: model.anthropic.claude-sonnet, reasoning: high}
+    use_for: [专业协调, 依赖拆分, 集成验收]
+  - id: model-policy.implementation
+    primary: {agent: agent.github-copilot-cli, model: model.openai.gpt-5-3-codex, reasoning: high}
+    fallback: {agent: agent.codex, model: model.openai.gpt-5-4, reasoning: high}
+    use_for: [任务实现, 重构, 测试补充]
+  - id: model-policy.review
+    primary: {agent: agent.github-copilot-cli, model: model.anthropic.claude-sonnet, reasoning: high}
+    fallback: {agent: agent.codex, model: model.openai.gpt-5-6-terra, reasoning: high}
+    use_for: [代码审查, 安全审查, main审查]
+  - id: model-policy.testing
+    primary: {agent: agent.reasonix, model: model.deepseek.v4-flash, reasoning: high}
+    fallback: {agent: agent.github-copilot-cli, model: model.google.gemini-3, reasoning: medium}
+    use_for: [测试设计, 测试运行, 调试与复现]

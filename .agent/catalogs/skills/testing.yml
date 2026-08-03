@@ -1,0 +1,6 @@
+id: skill-category.testing
+known_source_assets: [skill.addy.testing, skill.obra.test-driven-development, skill.obra.systematic-debugging]
+granular_uses: [test design, coverage assessment, TDD, reproducible debugging]
+inheritable_roles: [test-engineer, implementation-engineer, quality-coordinator, incident-responder]
+dependencies_installation: Requires project test runner and reproducible diagnostic environment; install cited folders using source methods.
+runtime_verification: Required.

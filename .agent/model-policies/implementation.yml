@@ -1,0 +1,6 @@
+id: model-policy.implementation
+primary: {agent: agent.github-copilot-cli, model: model.openai.gpt-5-3-codex, reasoning: high}
+fallback: {agent: agent.codex, model: model.openai.gpt-5-4, reasoning: high}
+selection: 以单任务代码实现和测试补充为目标。
+switch_rule: 切换前记录原因、当前差异和上下文；无回退时不修改。
+roles: [implementation-engineer]

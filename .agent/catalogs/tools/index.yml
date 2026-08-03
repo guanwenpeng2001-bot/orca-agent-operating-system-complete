@@ -1,0 +1,10 @@
+catalog: tool-categories
+source_index: ../machine/tools.yml
+selection_rule: Reuse project-native tooling where possible; a listed tool is not proof it is installed in the current worktree.
+members:
+  - {file: git.yml, reason: branch, diff, worktree and review aggregation}
+  - {file: filesystem.yml, reason: code search and structure inspection}
+  - {file: terminal.yml, reason: command-driven checks and hooks}
+  - {file: browser.yml, reason: browser test automation}
+  - {file: testing.yml, reason: unit, lint and validation evidence}
+  - {file: deployment.yml, reason: CI workflow and release-quality checks}

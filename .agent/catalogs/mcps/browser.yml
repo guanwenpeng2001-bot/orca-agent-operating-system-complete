@@ -1,0 +1,6 @@
+id: mcp-category.browser
+known_source_assets: [playwright-microsoft, context7-upstash, firecrawl-official]
+granular_uses: [end-to-end browser validation, current library docs, public web research]
+inheritable_roles: [frontend-implementer, test-engineer, technical-researcher, solution-architect]
+dependencies_installation: Requires Node/browser runtimes or hosted endpoint and any required API key/account.
+runtime_verification: Required; target website authentication and session behavior are host-specific.

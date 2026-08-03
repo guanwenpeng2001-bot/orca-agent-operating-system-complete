@@ -1,0 +1,11 @@
+id: blueprint.code-reviewer
+role: role.code-reviewer
+inherits: [inherit.base-agent, inherit.read-only-analysis, inherit.quality-assurance]
+model_policy: model-policy.review
+packs: [pack.quality-review]
+workflow: workflow.task-review
+inputs: [task-worktree, parent-baseline, test-evidence]
+outputs: [code-review-report]
+children: []
+scope: read-only-task-and-parent-baseline
+failure_handling: Missing evidence results in block or return-for-work, never approval.

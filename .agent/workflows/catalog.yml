@@ -1,0 +1,72 @@
+workflows:
+  - id: workflow.discovery
+    owner: advisory-blueprint
+    steps: [读取交接, 收集限定范围资料, 标注来源和假设, 输出标准报告, 交回总控]
+    completion: 结论可追溯且未擅自修改项目
+  - id: workflow.architecture
+    owner: blueprint.architecture-adviser
+    steps: [读取需求与调研, 评估基线, 形成模块边界和契约, 提出依赖与并发顺序, 输出架构决策]
+    completion: 总控可据此派发专业协调者
+  - id: workflow.feature-delivery
+    owner: blueprint.program-coordinator
+    steps:
+      - 读取任务入口与main基线
+      - 并行调用PM、技术调研、架构、安全许可证顾问
+      - 汇总并确认目标、契约、依赖、并发关系
+      - 若任务改变公共API、数据模型、权限或环境约定，先完成contracts协调者交付并回流总控基线
+      - 从更新后的总控基线创建backend、frontend等可并发专业协调工作树
+      - 接收各专业整合结果并执行全局集成
+      - 请求main基线审查
+      - 等待人工确认后给出GitHub交付建议
+    completion: 人工确认后的交付建议或清晰的阻塞说明
+  - id: workflow.specialist-delivery
+    owner: specialist-coordinator
+    steps:
+      - 接收总控交接与父分支基线
+      - 拆分彼此可独立验证的任务孩子
+      - 为每个任务孩子依次调用实施、审查、测试及按需安全审查
+      - 审查、测试或安全结论为返工时，交回同一任务孩子实施者修复后重新经过对应质量步骤
+      - 仅整合通过质量门的孩子
+      - 运行本领域集成检查；失败时定位并重开受影响任务孩子，不直接带病交给总控
+      - 向总控输出专业集成报告
+    completion: 可回流总控的专业分支和报告
+  - id: workflow.task-delivery
+    owner: blueprint.implementer
+    steps: [读取任务和契约, 在自身任务工作树实施最小改动, 补充必要测试, 自测, 输出交接]
+    completion: 工作树可由审查蓝图比较，且交接完整
+  - id: workflow.task-review
+    owner: blueprint.code-reviewer
+    steps: [比较任务分支和父基线, 检查正确性设计测试与性能, 输出按严重度排序的问题, 给出通过或返工结论]
+    completion: 审查报告已交给专业协调者
+  - id: workflow.task-test
+    owner: blueprint.test-engineer
+    steps: [依据验收标准选择测试, 运行测试和必要的验证, 记录可复现结果, 输出通过或失败结论]
+    completion: 测试报告已交给专业协调者
+  - id: workflow.task-security
+    owner: blueprint.security-reviewer
+    steps: [检查变更集与依赖, 运行适用扫描, 输出问题和修复建议]
+    completion: 安全报告已交给专业协调者
+  - id: workflow.main-release
+    owner: blueprint.main-baseline-reviewer
+    steps: [比较总控整合分支与main, 检查全局契约与全部质量报告, 若不通过交回总控修复后重审, 输出是否可进入人工确认的结论]
+    completion: 人工确认前的最终审查结论
+  - id: workflow.bug-fix
+    owner: specialist-coordinator
+    path: bug-fix.md
+    completion: 回归通过且经main审查与人工确认的缺陷交付
+  - id: workflow.hotfix
+    owner: blueprint.program-coordinator
+    path: hotfix.md
+    completion: 最小可回退修复经人工放行
+  - id: workflow.research
+    owner: advisory-blueprint
+    path: research.md
+    completion: 可追溯报告与明确决策请求
+  - id: workflow.refactor
+    owner: blueprint.program-coordinator
+    path: refactor.md
+    completion: 迁移与回归完成且经人工确认
+  - id: workflow.release
+    owner: blueprint.main-baseline-reviewer
+    path: release.md
+    completion: 人工批准后的交付建议或实际交付记录

@@ -1,0 +1,11 @@
+id: blueprint.backend-coordinator
+role: role.backend-coordinator
+inherits: [inherit.base-agent, inherit.coordinator]
+model_policy: model-policy.coordinator
+packs: [pack.orchestration, pack.backend-delivery, pack.quality-review]
+workflow: workflow.specialist-delivery
+inputs: [approved-contract, parent-baseline]
+outputs: [backend-integration-report]
+children: [backend-implementer, database-implementer, code-reviewer, test-engineer, security-reviewer]
+scope: backend-coordinator-worktree
+failure_handling: Escalate shared data conflicts to contracts coordinator.

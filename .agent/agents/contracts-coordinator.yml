@@ -1,0 +1,11 @@
+id: blueprint.contracts-coordinator
+role: role.contracts-coordinator
+inherits: [inherit.base-agent, inherit.coordinator]
+model_policy: model-policy.coordinator
+packs: [pack.orchestration, pack.database-and-contracts, pack.quality-review]
+workflow: workflow.specialist-delivery
+inputs: [architecture-decision, parent-baseline, consumer-producer-list]
+outputs: [contract-report, integration-report]
+children: [database-implementer, code-reviewer, test-engineer, security-reviewer]
+scope: contracts-coordinator-worktree
+failure_handling: Contract conflict returns to program coordinator; do not bypass consumers.

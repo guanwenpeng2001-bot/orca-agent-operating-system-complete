@@ -1,0 +1,6 @@
+id: mcp-category.design
+known_source_assets: [figma-official]
+granular_uses: [design context extraction, component inspection, selected-design implementation support]
+inheritable_roles: [frontend-coordinator, ui-implementer, design-reviewer]
+dependencies_installation: Requires Figma account/file access and a Streamable-HTTP capable client per source guidance.
+runtime_verification: Required; design file access and service capabilities vary by session.

@@ -1,0 +1,11 @@
+id: blueprint.frontend-coordinator
+role: role.frontend-coordinator
+inherits: [inherit.base-agent, inherit.coordinator]
+model_policy: model-policy.coordinator
+packs: [pack.orchestration, pack.frontend-delivery, pack.quality-review]
+workflow: workflow.specialist-delivery
+inputs: [approved-contract, design-material, parent-baseline]
+outputs: [frontend-integration-report]
+children: [frontend-implementer, code-reviewer, test-engineer, security-reviewer]
+scope: frontend-coordinator-worktree
+failure_handling: Escalate design or contract changes; no cross-domain edits.

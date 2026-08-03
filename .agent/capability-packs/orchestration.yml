@@ -1,0 +1,7 @@
+id: pack.orchestration
+purpose: 任务拆分、孩子派发与依赖汇总
+inherits: [inherit.base-agent, inherit.coordinator]
+assets: [skill.obra.writing-plans, skill.obra.subagent-development, tool.git-worktree, github-official]
+load_order: [intake, parent-baseline, dependency-map, child-contracts, handoff]
+outputs: [execution-plan, task-graph, specialist-handoff]
+roles: [program-coordinator, contracts-coordinator, frontend-coordinator, backend-coordinator]

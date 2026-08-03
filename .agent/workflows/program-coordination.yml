@@ -1,0 +1,41 @@
+id: workflow.program-coordination
+title: 总控协调
+trigger: 跨专业的新功能、重构或需要统一架构决策的任务被受理
+owner: blueprint.program-coordinator
+states:
+  intake:
+    input: [任务入口, main基线, 已知约束]
+    actions: [核验范围与验收标准, 建立program工作树, 指派顾问任务]
+    output: [受理结论, 程序基线, 顾问交接]
+    success: discovery
+    failure: human_pause
+  discovery:
+    input: [PM澄清, 调研报告, 架构建议, 安全许可证意见]
+    actions: [汇总证据, 识别公共契约与依赖, 决定并发图]
+    output: [架构决策, 专业协调者派发计划]
+    success: contracts_or_specialists
+    failure: intake
+  contracts_or_specialists:
+    actions: [公共契约存在时先派contracts, 否则派专业协调者]
+    output: [协调者工作树与交接]
+    success: program_integration
+    failure: human_pause
+  program_integration:
+    input: [专业集成报告, 质量证据]
+    actions: [按依赖整合, 执行跨模块回归, 处理冲突]
+    output: [全局集成报告]
+    quality_gate: [全部专业报告通过, 跨模块回归通过]
+    success: main_review
+    failure: specialist_return
+  main_review:
+    actions: [请求main基线审查]
+    output: [main审查报告]
+    success: human_confirmation
+    failure: program_integration
+  human_confirmation:
+    actions: [提供发布确认单, 等待人工决定]
+    output: [批准或返工决定]
+    success: handoff_to_release
+    failure: program_integration
+human_pause: 人工可在任意状态暂停；恢复前重新核验基线和未决决策
+downstream: [workflow.product-discovery, workflow.architecture-planning, workflow.contracts-delivery, workflow.frontend-delivery, workflow.backend-delivery, workflow.integration, workflow.main-release]

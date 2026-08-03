@@ -1,0 +1,6 @@
+id: model-policy.testing
+primary: {agent: agent.reasonix, model: model.deepseek.v4-flash, reasoning: high}
+fallback: {agent: agent.github-copilot-cli, model: model.google.gemini-3, reasoning: medium}
+selection: 快速、可复现测试与调试优先；通过标准不随降级改变。
+switch_rule: 不可用时报告未执行范围并交协调者。
+roles: [test-engineer]

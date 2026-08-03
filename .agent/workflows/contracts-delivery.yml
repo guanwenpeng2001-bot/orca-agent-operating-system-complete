@@ -1,0 +1,27 @@
+id: workflow.contracts-delivery
+title: 数据库与接口契约交付
+trigger: 架构决策涉及API、数据模型、权限或环境约定
+owner: blueprint.contracts-coordinator
+states:
+  define:
+    input: [架构决策, 当前基线, 消费方清单]
+    actions: [定义版本化契约、兼容和迁移策略, 分派契约任务]
+    output: [契约记录, 任务孩子]
+    success: task_cycle
+  task_cycle:
+    actions: [对每个孩子执行实施, 审查, 测试, 按需安全]
+    output: [通过的任务交接与质量报告]
+    quality_gate: [契约测试通过, 权限/迁移审查完成]
+    success: integrate
+    failure: task_cycle
+  integrate:
+    actions: [整合通过孩子, 验证消费者示例和兼容性]
+    output: [专业集成报告, 更新后的总控基线]
+    success: handoff
+    failure: task_cycle
+  handoff:
+    actions: [把已验证契约回流总控，允许依赖它的前后端开工]
+    output: [契约交接]
+    success: complete
+human_pause: 破坏性迁移、数据删除或权限扩大必须人工确认
+downstream: [workflow.frontend-delivery, workflow.backend-delivery, workflow.integration]

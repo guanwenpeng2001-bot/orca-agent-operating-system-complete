@@ -1,0 +1,14 @@
+templates:
+  - {id: template.task-intake, path: task-intake.md}
+  - {id: template.architecture-decision, path: architecture-decision.md}
+  - {id: template.task-handoff, path: task-handoff.md}
+  - {id: template.code-review-report, path: code-review-report.md}
+  - {id: template.test-report, path: test-report.md}
+  - {id: template.integration-report, path: integration-report.md}
+  - {id: template.requirements-clarification, path: requirements-clarification.md}
+  - {id: template.research-report, path: research-report.md}
+  - {id: template.contract, path: contract.md}
+  - {id: template.security-review-report, path: security-review-report.md}
+  - {id: template.release-approval, path: release-approval.md}
+  - {id: template.api-contract, path: api-contract.md}
+  - {id: template.release-checklist, path: release-checklist.md}

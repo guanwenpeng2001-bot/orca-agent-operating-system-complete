@@ -1,0 +1,6 @@
+id: model-category.lightweight
+known_source_assets: [model.openai.gpt-luna, model.openai.gpt-5-4-mini, model.openai.gpt-5-4-nano, model.anthropic.claude-haiku, model.deepseek.chat, model.alibaba.qwen-3-5, model.openai.gpt-oss-120b]
+granular_uses: [task triage, documentation, targeted tests, bounded research, routine assistance]
+inheritable_roles: [product-manager, documentation-engineer, test-engineer, technical-researcher, task-coordinator]
+dependencies_installation: Requires a compatible agent host and active model access.
+runtime_verification: Required; cost, speed and context values must be checked in the selected host.

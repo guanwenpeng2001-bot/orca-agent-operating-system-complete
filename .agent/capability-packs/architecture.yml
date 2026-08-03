@@ -1,0 +1,7 @@
+id: pack.architecture
+purpose: 从基线和证据形成架构取舍与模块边界
+inherits: [inherit.base-agent, inherit.read-only-analysis]
+assets: [skill.addy.architecture, skill.obra.writing-plans, tool.search-ripgrep, tool.structural-search-ast-grep, tool.git-worktree, context7-upstash, github-official]
+load_order: [baseline, requirements, evidence, alternatives, decision]
+outputs: [architecture-decision, module-plan, contract-proposal]
+roles: [solution-architect, program-coordinator]

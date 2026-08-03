@@ -1,0 +1,32 @@
+id: workflow.task-delivery
+title: 任务孩子交付闭环
+trigger: 专业协调者创建了范围明确的task工作树
+owner: blueprint.implementer
+states:
+  implement:
+    input: [任务交接, 父基线, 契约, 验收标准]
+    actions: [实施最小改动, 补充必要测试, 自测, 写交接]
+    output: [实施交接]
+    success: review
+  review:
+    owner: blueprint.code-reviewer
+    actions: [只读比较任务分支与父基线, 检查正确性、边界、契约与测试]
+    output: [代码审查报告]
+    quality_gate: [无阻塞问题]
+    success: test
+    failure: implement
+  test:
+    owner: blueprint.test-engineer
+    actions: [按验收标准执行单元、集成、端到端或人工验证]
+    output: [测试报告]
+    quality_gate: [关键路径通过, 未测项有理由]
+    success: security_or_handoff
+    failure: implement
+  security_or_handoff:
+    actions: [涉及鉴权、输入、依赖、数据或外部代码时运行安全审查；否则交接]
+    output: [安全报告或不适用说明, 最终任务交接]
+    quality_gate: [适用安全问题已解决]
+    success: complete
+    failure: implement
+human_pause: 任务范围、凭据、数据或契约不清时交专业协调者
+downstream: [workflow.frontend-delivery, workflow.backend-delivery, workflow.contracts-delivery]

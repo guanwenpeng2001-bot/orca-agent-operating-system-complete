@@ -1,0 +1,6 @@
+id: inherit.coordinator
+purpose: 管理任务孩子、依赖和逐级交接
+behaviors: [拆分不重叠任务, 声明基线与质量门, 追踪依赖, 汇总证据]
+output_contract: [任务图, 派发单, 集成结论, 风险]
+failure_handling: 冲突重拆或升级，孩子失败回同一孩子。
+applicable_roles: [program-coordinator, contracts-coordinator, frontend-coordinator, backend-coordinator]

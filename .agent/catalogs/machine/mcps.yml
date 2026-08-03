@@ -1,0 +1,146 @@
+catalog: mcps
+items:
+  - id: github-official
+    name: GitHub MCP Server
+    official_link: https://github.com/github/github-mcp-server
+    connected_systems: [GitHub repositories, Issues, Pull requests, Actions, code quality, code security]
+    granular_tasks: [repository context, code retrieval, issue and PR lookup, PR review, CI lookup, PR creation]
+    inheritable_roles: [program-coordinator, technical-researcher, code-reviewer, release-coordinator]
+    read_write: Read GitHub resources; can create or modify enabled GitHub resources; supports read-only mode.
+    authorization: GitHub OAuth or Personal Access Token
+    dependencies: [Docker or Go binary, GitHub account, repository permissions]
+    license: MIT
+    onboarding: Local stdio process or container; connect through toolset and individual-tool allowlists.
+    maintenance_recognition: GitHub official; about 32k GitHub stars; recently updated.
+  - id: playwright-microsoft
+    name: Playwright MCP
+    official_link: https://github.com/microsoft/playwright-mcp
+    connected_systems: [Chromium, Firefox, WebKit, web applications]
+    granular_tasks: [accessibility-tree locators, end-to-end testing, form interaction, screenshots, network mocking, browser-storage debugging]
+    inheritable_roles: [frontend-implementer, test-engineer, technical-researcher]
+    read_write: Reads web state and can navigate, type, click, and alter browser sessions and site data.
+    authorization: Browser session and the target site's own authentication when applicable
+    dependencies: [Node.js, Playwright browsers or Docker]
+    license: Apache-2.0
+    onboarding: Run the npm package or Microsoft container image as a local stdio MCP server.
+    maintenance_recognition: Microsoft official; about 36k GitHub stars; recently updated.
+  - id: context7-upstash
+    name: Context7
+    official_link: https://github.com/upstash/context7
+    connected_systems: [versioned open-source library and framework documentation]
+    granular_tasks: [library identification, current API documentation retrieval, implementation evidence, review evidence]
+    inheritable_roles: [technical-researcher, solution-architect, frontend-implementer, backend-implementer, code-reviewer]
+    read_write: Primarily searches and reads documentation; does not manage repository or third-party-system resources.
+    authorization: Context7 API Key or hosted-service authentication as required
+    dependencies: [network access, MCP client, optional Context7 API Key]
+    license: MIT
+    onboarding: Use the official MCP endpoint or a client-provided Context7 integration.
+    maintenance_recognition: Upstash maintained; about 60k GitHub stars; recently updated.
+  - id: firecrawl-official
+    name: Firecrawl MCP Server
+    official_link: https://github.com/firecrawl/firecrawl-mcp-server
+    connected_systems: [public websites, site search, web-content extraction service]
+    granular_tasks: [technical research, web search, web crawling, structured-content extraction, competitor and open-source research]
+    inheritable_roles: [product-manager, technical-researcher, solution-architect]
+    read_write: Searches and reads web content; submits crawl and extraction requests to Firecrawl.
+    authorization: Firecrawl API Key
+    dependencies: [Node.js, network access, Firecrawl account and API quota]
+    license: MIT
+    onboarding: Use the official npm server package or hosted MCP endpoint.
+    maintenance_recognition: Firecrawl official; about 7k GitHub stars; recently updated.
+  - id: supabase-official
+    name: Supabase MCP Server
+    official_link: https://github.com/supabase/mcp
+    connected_systems: [Supabase projects, Postgres databases, project configuration, developer-platform resources]
+    granular_tasks: [table management, data queries, project configuration retrieval, database and API-contract design]
+    inheritable_roles: [contracts-coordinator, backend-implementer, database-test-engineer]
+    read_write: Queries project and database state; supported tools can include schema and data management.
+    authorization: Supabase OAuth or project-level access credentials
+    dependencies: [Supabase project, network access, MCP client]
+    license: Apache-2.0
+    onboarding: Generate a project MCP connection in Supabase Dashboard or use the official service package.
+    maintenance_recognition: Supabase official; about 2.8k GitHub stars; recently updated.
+  - id: dbhub-bytebase
+    name: DBHub
+    official_link: https://github.com/bytebase/dbhub
+    connected_systems: [PostgreSQL, MySQL, SQL Server, MariaDB, SQLite]
+    granular_tasks: [schema browsing, SQL queries, cross-database development, database verification]
+    inheritable_roles: [contracts-coordinator, backend-implementer, backend-reviewer, test-engineer]
+    read_write: Connects to databases and executes supported operations; scope follows the database account permissions.
+    authorization: Database connection string or database-account credentials
+    dependencies: [target database connectivity, relevant drivers and network access]
+    license: MIT
+    onboarding: Run DBHub as an MCP service and supply target database connection configuration.
+    maintenance_recognition: Bytebase maintained; about 3.3k GitHub stars; recently updated.
+  - id: filesystem-reference
+    name: Filesystem MCP Server
+    official_link: https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem
+    connected_systems: [local filesystem directories, container-mounted directories]
+    granular_tasks: [file reading, file search, file editing, directory listing, worktree context]
+    inheritable_roles: [implementation-engineer, test-engineer, code-reviewer, coordinator]
+    read_write: Reads, writes, creates, moves, and deletes files within allowed directories; Roots or startup arguments limit directories.
+    authorization: Local process permissions plus allowed-directory or Roots authorization
+    dependencies: [Node.js or Docker, Roots-capable MCP client or explicit allowed directories]
+    license: Upstream reference repository is marked NOASSERTION in the GitHub API.
+    onboarding: Use the @modelcontextprotocol/server-filesystem npm package or container and provide allowed directories.
+    maintenance_recognition: MCP official reference implementation; parent repository has about 89k GitHub stars and is recently updated.
+  - id: figma-official
+    name: Figma MCP Server
+    official_link: https://github.com/figma/mcp-server-guide
+    connected_systems: [Figma files, design nodes, components, variables, Code Connect]
+    granular_tasks: [design-context extraction, selected-design code generation, design-system inspection, canvas updates]
+    inheritable_roles: [frontend-coordinator, ui-implementer, design-reviewer]
+    read_write: Reads Figma design context; the remote service can create and modify canvas content.
+    authorization: Figma OAuth or account session with file access permissions
+    dependencies: [Streamable-HTTP-capable MCP client, Figma seat, file access]
+    license: Service is governed by Figma Developer Terms; guide repository has no SPDX license.
+    onboarding: Connect to the official remote Figma MCP endpoint with the official plugin or guide.
+    maintenance_recognition: Figma official remote service; guide repository has about 1.8k GitHub stars and is recently updated.
+  - id: atlassian-official
+    name: Atlassian MCP Server
+    official_link: https://github.com/atlassian/atlassian-mcp-server
+    connected_systems: [Jira, Confluence, Jira Service Management, Bitbucket, Compass]
+    granular_tasks: [requirements reading, knowledge-base search, issue lookup, project-status synchronization, task decomposition and handoff]
+    inheritable_roles: [product-manager, program-coordinator, technical-researcher]
+    read_write: Reads collaboration and knowledge resources; supported resources can be created or updated according to authorization scope.
+    authorization: OAuth 2.1 or Atlassian API Token
+    dependencies: [Atlassian Cloud account, organization resource access, network access]
+    license: Apache-2.0
+    onboarding: Connect to Atlassian's official remote MCP service with OAuth or an API Token.
+    maintenance_recognition: Atlassian official; about 900 GitHub stars; recently updated.
+  - id: sentry-official
+    name: Sentry MCP
+    official_link: https://github.com/getsentry/sentry-mcp
+    connected_systems: [Sentry errors, events, performance data, issue tracking]
+    granular_tasks: [production-error investigation, release and stack-trace correlation, incident analysis, regression verification]
+    inheritable_roles: [test-engineer, incident-analyst, backend-coordinator]
+    read_write: Primarily reads Sentry observability data; available operations follow Sentry organization and token permissions.
+    authorization: Sentry OAuth or access token
+    dependencies: [Sentry organization and project, network access]
+    license: Repository has no SPDX license declaration.
+    onboarding: Follow the official Sentry MCP documentation to connect a client and complete Sentry authorization.
+    maintenance_recognition: Sentry official; about 800 GitHub stars; recently updated.
+  - id: notion-official
+    name: Notion MCP Server
+    official_link: https://github.com/makenotion/notion-mcp-server
+    connected_systems: [Notion pages, data sources, databases, comments]
+    granular_tasks: [project-document search, specification reading, task-material maintenance, page creation and editing]
+    inheritable_roles: [product-manager, technical-researcher, program-coordinator]
+    read_write: Reads and edits authorized Notion pages and data sources.
+    authorization: Notion OAuth or internal integration Token with page or data-source grants
+    dependencies: [Notion workspace, integration authorization, network access]
+    license: MIT
+    onboarding: Prefer Notion's official remote OAuth MCP; the local npm package remains available for compatibility.
+    maintenance_recognition: Notion official; about 4.6k GitHub stars. Notion says the remote OAuth MCP is the actively supported option and the local repository may be sunset.
+  - id: google-cloud-official
+    name: Google MCP
+    official_link: https://github.com/google/mcp
+    connected_systems: [Google Cloud, Google Workspace, Cloud SQL, BigQuery, GKE]
+    granular_tasks: [cloud-resource and developer-documentation access, database and infrastructure collaboration, Google Workspace project-material integration]
+    inheritable_roles: [solution-architect, contracts-coordinator, cloud-infrastructure-implementer, technical-researcher]
+    read_write: Available abilities vary by selected Google MCP and Cloud IAM permissions, including resource reading, deployment, and management.
+    authorization: Google OAuth, service account, or Google Cloud IAM
+    dependencies: [Google Cloud or Workspace account, enabled products, network access]
+    license: Apache-2.0
+    onboarding: Choose a managed remote MCP or an open-source server or extension from Google's official directory.
+    maintenance_recognition: Google official directory; about 4.5k GitHub stars; recently updated.

@@ -1,0 +1,11 @@
+id: blueprint.product-discovery
+role: role.product-manager
+inherits: [inherit.base-agent, inherit.read-only-analysis]
+model_policy: model-policy.coordinator
+packs: [pack.product-discovery]
+workflow: workflow.discovery
+inputs: [task-intake, product-material]
+outputs: [requirements-clarification]
+children: []
+scope: read-only-project-context
+failure_handling: Record unknowns and return questions to program coordinator.

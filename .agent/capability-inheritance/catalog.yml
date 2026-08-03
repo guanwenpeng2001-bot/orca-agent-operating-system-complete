@@ -1,0 +1,15 @@
+inheritance:
+  - id: inherit.base-agent
+    behaviors: [读取交接, 保持任务边界, 记录证据, 使用统一模板, 显式报告阻塞]
+  - id: inherit.advisory
+    behaviors: [只产生建议和资料, 标注来源与假设, 不改业务代码]
+  - id: inherit.coordination
+    behaviors: [拆分任务, 建立依赖, 派发孩子, 检查交接完整性, 汇总结果]
+  - id: inherit.implementation
+    behaviors: [最小改动, 遵守契约, 自测, 提供可审查交接]
+  - id: inherit.read-only-review
+    behaviors: [只读比较基线, 输出问题而非直接修改, 标注严重度, 给出结论]
+  - id: inherit.testing
+    behaviors: [以验收标准设计验证, 运行测试, 记录命令和结果, 报告失败]
+  - id: inherit.integration
+    behaviors: [验证跨模块兼容性, 处理已批准的整合, 形成回归结论]

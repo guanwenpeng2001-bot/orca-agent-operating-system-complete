@@ -1,0 +1,131 @@
+assets:
+  - id: tool.browser-playwright
+    name: Playwright
+    github: https://github.com/microsoft/playwright
+    fine_grained_task: 浏览器自动化、端到端测试、页面交互验证
+    inheritable_roles: [frontend-implementer, test-engineer, acceptance-engineer]
+    read_write_capability: "读取页面与测试结果；脚本可填写表单、点击、下载和改变测试环境中的网页状态。"
+    dependencies: [Node.js, browser-runtimes]
+    license: Apache-2.0
+    installation: npm package or project development dependency
+    maintenance_recognition: "Microsoft 维护；约 9 万星标，持续发布，是主流跨浏览器测试框架。"
+  - id: tool.search-ripgrep
+    name: ripgrep
+    github: https://github.com/BurntSushi/ripgrep
+    fine_grained_task: 受 Git 忽略规则约束的递归文本与正则代码搜索
+    inheritable_roles: [technical-researcher, solution-architect, implementation-engineer, code-reviewer, test-engineer]
+    read_write_capability: "仅读取指定目录中的文本并输出匹配位置。"
+    dependencies: [native-executable]
+    license: Unlicense
+    installation: system package manager, release binary, or Cargo
+    maintenance_recognition: "约 6 万星标，长期活跃；广泛作为开发与代码分析的基础搜索工具。"
+  - id: tool.structural-search-ast-grep
+    name: ast-grep
+    github: https://github.com/ast-grep/ast-grep
+    fine_grained_task: 基于 AST 的结构化代码搜索、规则检查和受规则驱动的重写
+    inheritable_roles: [solution-architect, implementation-engineer, code-reviewer]
+    read_write_capability: "搜索与检查模式仅读；重写模式可修改目标源文件。"
+    dependencies: [native-executable, language-parsers]
+    license: MIT
+    installation: npm, Cargo, or release binary
+    maintenance_recognition: "约 1.5 万星标，持续维护；适合比纯文本搜索更精确的代码模式分析。"
+  - id: tool.sast-semgrep
+    name: Semgrep
+    github: https://github.com/semgrep/semgrep
+    fine_grained_task: 多语言静态代码分析、缺陷模式与安全规则检查
+    inheritable_roles: [code-reviewer, security-reviewer, quality-engineer]
+    read_write_capability: "扫描模式读取代码、配置与规则并输出发现；修复模式可按规则修改文件。"
+    dependencies: [Python-or-pipx-or-Docker, project-rule-configuration]
+    license: LGPL-2.1
+    installation: pipx, Docker, Homebrew, or release binary
+    maintenance_recognition: "约 1.6 万星标，持续维护；支持 30 余种语言并可接入编辑器、提交前检查和 CI。"
+  - id: tool.secret-scan-gitleaks
+    name: Gitleaks
+    github: https://github.com/gitleaks/gitleaks
+    fine_grained_task: 工作树与 Git 历史中的密钥、令牌和敏感凭据检测
+    inheritable_roles: [security-reviewer, release-engineer, quality-engineer]
+    read_write_capability: "读取工作树和 Git 历史并输出发现；可写入本地报告文件。"
+    dependencies: [native-executable, Git]
+    license: MIT
+    installation: Homebrew, Docker, Scoop, Chocolatey, or release binary
+    maintenance_recognition: "约 2.8 万星标，持续维护；是常见的开源密钥扫描 CLI。"
+  - id: tool.sbom-syft
+    name: Syft
+    github: https://github.com/anchore/syft
+    fine_grained_task: 从文件系统、项目目录或容器镜像生成软件物料清单与依赖元数据
+    inheritable_roles: [dependency-license-adviser, security-reviewer, release-engineer]
+    read_write_capability: "读取目录、归档或镜像元数据并输出 SBOM；可写入报告文件。"
+    dependencies: [native-executable, container-runtime-or-image-access]
+    license: Apache-2.0
+    installation: Homebrew, Scoop, Docker, or release binary
+    maintenance_recognition: "约 9 千星标，Anchore 维护，持续发布；常用于供应链与 SBOM 工作流。"
+  - id: tool.vulnerability-osv-scanner
+    name: OSV-Scanner
+    github: https://github.com/google/osv-scanner
+    fine_grained_task: 根据 lockfile、SBOM 或源码依赖清单检查已知漏洞
+    inheritable_roles: [security-reviewer, dependency-license-adviser, release-engineer]
+    read_write_capability: "读取依赖清单、SBOM 或工作树并输出漏洞发现；可查询 OSV 漏洞数据。"
+    dependencies: [native-executable, online-OSV-data-or-offline-database]
+    license: Apache-2.0
+    installation: Homebrew, Scoop, Docker, Go, or release binary
+    maintenance_recognition: "约 1 万星标，Google 维护，持续更新；适合锁文件级依赖风险检查。"
+  - id: tool.test-vitest
+    name: Vitest
+    github: https://github.com/vitest-dev/vitest
+    fine_grained_task: Vite/Node.js 生态的单元测试、集成测试与覆盖率收集
+    inheritable_roles: [frontend-implementer, backend-implementer, test-engineer]
+    read_write_capability: "读取测试与项目代码并执行测试；可生成覆盖率、快照和报告文件。"
+    dependencies: [Node.js, Vite-or-project-test-configuration]
+    license: MIT
+    installation: npm, pnpm, or yarn project development dependency
+    maintenance_recognition: "约 1.7 万星标，持续维护；Vite 生态常用的现代测试框架。"
+  - id: tool.lint-eslint
+    name: ESLint
+    github: https://github.com/eslint/eslint
+    fine_grained_task: JavaScript/TypeScript 的可配置静态检查与自动修复
+    inheritable_roles: [frontend-implementer, backend-implementer, code-reviewer, test-engineer]
+    read_write_capability: "检查模式读取代码和配置；自动修复模式可修改源文件。"
+    dependencies: [Node.js, ESLint-configuration-and-plugins]
+    license: MIT
+    installation: npm, pnpm, or yarn project development dependency
+    maintenance_recognition: "约 2.7 万星标，持续维护；JavaScript/TypeScript 生态的主流 lint 工具。"
+  - id: tool.hooks-pre-commit
+    name: pre-commit
+    github: https://github.com/pre-commit/pre-commit
+    fine_grained_task: 以版本锁定的多语言钩子组合提交前检查
+    inheritable_roles: [implementation-engineer, test-engineer, quality-engineer, release-engineer]
+    read_write_capability: "读取配置与目标文件；所配置的钩子可检查或修改文件。"
+    dependencies: [Python-or-pipx, hook-runtimes, pre-commit-configuration]
+    license: MIT
+    installation: pipx, pip, Homebrew, or project development environment
+    maintenance_recognition: "约 1.5 万星标，持续维护；广泛用于组合格式、lint、秘密扫描等检查。"
+  - id: tool.workflow-actionlint
+    name: actionlint
+    github: https://github.com/rhysd/actionlint
+    fine_grained_task: GitHub Actions 工作流 YAML 的静态校验
+    inheritable_roles: [ci-reviewer, release-engineer, security-reviewer]
+    read_write_capability: "读取工作流 YAML 与相关配置并输出诊断；不修改工作流文件。"
+    dependencies: [native-executable]
+    license: MIT
+    installation: Homebrew, Scoop, Docker, Go, or release binary
+    maintenance_recognition: "约 4 千星标，持续维护；专注 GitHub Actions 语义检查，适合作为 CI 配置质量门。"
+  - id: tool.git-worktree
+    name: Git CLI（含 worktree）
+    github: https://github.com/git/git
+    fine_grained_task: 分支、比较、提交、合并及并行工作树生命周期管理
+    inheritable_roles: [program-coordinator, specialty-coordinator, implementation-engineer, code-reviewer, release-engineer]
+    read_write_capability: "查询命令读取仓库状态、历史与差异；分支、worktree、提交、合并和推送命令可改变本地或远端仓库状态。"
+    dependencies: [Git-client, network-and-repository-credentials-for-remote-operations]
+    license: GPL-2.0-only
+    installation: Git for Windows, Homebrew, system package manager, or official distribution
+    maintenance_recognition: "约 6.2 万星标的官方源码镜像；是分支与工作树策略的基础工具。"
+  - id: tool.review-aggregator-reviewdog
+    name: reviewdog
+    github: https://github.com/reviewdog/reviewdog
+    fine_grained_task: 统一收集 lint/静态分析输出并呈现为代码审查结果
+    inheritable_roles: [code-reviewer, quality-engineer, ci-reviewer]
+    read_write_capability: "读取 Git diff 与各分析工具输出；可输出本地报告，接入代码托管平台时可创建审查评论。"
+    dependencies: [native-executable, analysis-tools, platform-credentials-for-remote-comments]
+    license: MIT
+    installation: Homebrew, Scoop, Go, Docker, or release binary
+    maintenance_recognition: "约 9 千星标，持续维护；适合将多种质量工具的发现汇总给审查角色。"

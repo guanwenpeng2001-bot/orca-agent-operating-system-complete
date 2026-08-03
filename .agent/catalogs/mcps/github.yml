@@ -1,0 +1,6 @@
+id: mcp-category.github
+known_source_assets: [github-official]
+granular_uses: [repository context, code retrieval, issue/PR lookup, review and CI lookup]
+inheritable_roles: [program-coordinator, technical-researcher, code-reviewer, release-coordinator]
+dependencies_installation: GitHub OAuth or token, repository permissions, and documented local/container MCP setup.
+runtime_verification: Required; enabled tools and actual repository rights vary by connection.

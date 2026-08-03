@@ -1,0 +1,25 @@
+id: workflow.main-release
+title: main基线审查与人工交付
+trigger: 总控全局集成已通过并申请进入main
+owner: blueprint.main-baseline-reviewer
+states:
+  review:
+    input: [总控候选, main基线, 全部质量证据, 回退方案]
+    actions: [比较差异, 核验契约、风险、迁移、测试和未决项]
+    output: [main审查报告]
+    quality_gate: [无阻塞项, 证据完整, 变更可说明]
+    success: approval
+    failure: return_to_program
+  approval:
+    input: [发布确认单]
+    actions: [请求人工批准、拒绝、暂缓或修订]
+    output: [人工决定]
+    success: delivery
+    failure: return_to_program
+  delivery:
+    actions: [仅执行人工批准的推送、PR、合并或发布动作]
+    output: [交付记录]
+    success: complete
+rollback: 审查失败或人工拒绝回总控；发布异常进入热修或修复流程
+human_pause: 本状态本身就是不可跳过的人类确认关口
+downstream: [workflow.release]

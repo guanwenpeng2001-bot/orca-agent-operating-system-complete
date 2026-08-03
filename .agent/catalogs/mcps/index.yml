@@ -1,0 +1,9 @@
+catalog: mcp-categories
+source_index: ../machine/mcps.yml
+selection_rule: Choose only when a workflow needs an external system; check current authorization and tool scope in the active host.
+members:
+  - {file: github.yml, reason: source, PR, issue and CI context}
+  - {file: database.yml, reason: schema and database verification}
+  - {file: browser.yml, reason: browser interaction and web/document research}
+  - {file: issue-tracker.yml, reason: requirements and delivery coordination}
+  - {file: design.yml, reason: Figma design context}

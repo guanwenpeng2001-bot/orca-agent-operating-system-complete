@@ -1,0 +1,6 @@
+id: agent-category.claude
+known_source_assets: [agent.claude-code]
+granular_uses: [architecture advice, complex implementation, review, program advice]
+inheritable_roles: [architecture-adviser, complex-implementer, code-reviewer, program-adviser]
+dependencies_installation: Claude Code host and active account/service configuration.
+runtime_verification: Required; screenshot-derived status is not a portable availability guarantee.

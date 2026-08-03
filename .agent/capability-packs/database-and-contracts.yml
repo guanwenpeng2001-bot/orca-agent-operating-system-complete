@@ -1,0 +1,7 @@
+id: pack.database-and-contracts
+purpose: 数据模型、迁移和 API 契约的统一设计
+inherits: [inherit.base-agent, inherit.coordinator, inherit.quality-assurance]
+assets: [skill.addy.architecture, skill.addy.testing, tool.git-worktree, tool.search-ripgrep, dbhub-bytebase, supabase-official]
+load_order: [architecture, consumers-producers, contract, migration-impact, verification]
+outputs: [versioned-contract, migration-plan, contract-report]
+roles: [contracts-coordinator, backend-coordinator, implementation-engineer]

@@ -1,0 +1,28 @@
+id: workflow.integration
+title: 专业与全局整合
+trigger: 一个协调者已收到通过任务级质量门的候选结果
+owner: specialist-coordinator-or-program-coordinator
+states:
+  collect:
+    input: [候选分支, 任务交接, 审查测试安全证据]
+    actions: [核对证据、父基线和所有权]
+    output: [整合清单]
+    success: merge
+  merge:
+    actions: [按依赖顺序整合, 显式解决冲突, 更新契约消费方]
+    output: [整合候选]
+    success: validate
+    failure: return_to_owner
+  validate:
+    actions: [运行领域或跨模块集成、回归与文档检查]
+    output: [集成报告]
+    quality_gate: [所有纳入项质量门齐全, 集成验证通过]
+    success: handoff
+    failure: return_to_owner
+  handoff:
+    actions: [专业级交总控；总控级交main审查]
+    output: [下一层交接]
+    success: complete
+rollback: 冲突或验证失败回受影响任务/专业协调者，不直接在main修补
+human_pause: 兼容性、数据迁移或风险取舍无法由协调者决定时暂停
+downstream: [workflow.program-coordination, workflow.main-release]

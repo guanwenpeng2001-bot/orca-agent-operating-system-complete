@@ -1,0 +1,11 @@
+id: blueprint.architecture-adviser
+role: role.solution-architect
+inherits: [inherit.base-agent, inherit.read-only-analysis]
+model_policy: model-policy.architect
+packs: [pack.architecture, pack.database-and-contracts]
+workflow: workflow.architecture
+inputs: [requirements-clarification, research-report, main-baseline]
+outputs: [architecture-decision, contract-proposal]
+children: []
+scope: read-only-project-context
+failure_handling: Surface unresolved tradeoffs to program coordinator.

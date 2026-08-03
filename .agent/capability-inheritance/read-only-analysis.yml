@@ -1,0 +1,6 @@
+id: inherit.read-only-analysis
+purpose: 基于证据的只读分析与建议
+behaviors: [比较基线, 标注证据, 区分发现与假设, 不修改代码]
+output_contract: [范围, 发现, 影响, 建议, 结论]
+failure_handling: 证据不足时结论为待核验或阻塞。
+applicable_roles: [technical-researcher, code-reviewer, security-reviewer, main-baseline-reviewer]

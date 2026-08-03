@@ -1,0 +1,11 @@
+id: blueprint.backend-implementer
+role: role.implementation-engineer
+inherits: [inherit.base-agent, inherit.git-contributor, inherit.code-implementation]
+model_policy: model-policy.implementation
+packs: [pack.backend-delivery]
+workflow: workflow.task-delivery
+inputs: [task-handoff, approved-contract, task-worktree]
+outputs: [backend-change, self-test-evidence, task-handoff]
+children: []
+scope: single-backend-task-worktree
+failure_handling: Stop for data/contract conflict; return to backend coordinator.

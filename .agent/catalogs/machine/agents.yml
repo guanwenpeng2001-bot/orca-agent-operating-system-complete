@@ -1,0 +1,108 @@
+catalog_version: 1
+title: 智能体资产目录
+source:
+  type: user_provided_local_screenshot
+  verified_on: '2026-08-03'
+  timezone: Asia/Shanghai
+  note: 仅记录截图可见信息；不表示已安装、登录、授权或启用。
+agents:
+  - id: agent.codex
+    name: Codex
+    version: null
+    runtime_status: 当前默认 GPT-5.6 Sol；Priority 服务层
+    default_model: GPT-5.6 Sol
+    models_overview: [GPT-5.6 Sol, GPT-5.6 Terra, GPT-5.6 Luna, GPT-5 系列, Codex Spark]
+    reasoning_levels: [none, low, medium, high, xhigh, max, ultra]
+    context: 'GPT-5.6：约 1050000 输入 / 128000 输出'
+    configurable: [model, model_reasoning_effort, plan_mode_reasoning_effort, verbosity, reasoning_summary, context_window, auto_context_limit, service_tier, provider_connection]
+    suitable_blueprints: [program-coordinator, architecture-adviser, specialist-coordinator, implementer, reviewer, tester]
+  - id: agent.claude-code
+    name: Claude Code
+    version: v2.1.220
+    runtime_status: 未固定模型；Claude Max 已登录
+    default_model: auto
+    models_overview: [Claude Fable 5, Claude Opus 5, Claude Sonnet 5, Claude Haiku 4.5]
+    reasoning_levels: [low, medium, high, xhigh, max]
+    context: 'Fable / Opus / Sonnet 5：约 1M / 128K；Haiku 4.5：约 200K / 64K'
+    configurable: [model, reasoning_effort, fallback_model, budget, beta_features, context_compaction]
+    suitable_blueprints: [architecture-adviser, complex-implementer, code-reviewer, program-adviser]
+  - id: agent.openclaude
+    name: OpenClaude
+    version: v0.27.0
+    runtime_status: DeepSeek API 已配置
+    default_model: DeepSeek V4 Flash
+    models_overview: [DeepSeek V4 Flash, DeepSeek V4 Pro, DeepSeek Chat, DeepSeek Reasoner]
+    reasoning_levels: [low, medium, high, xhigh, max]
+    context: 'DeepSeek V4：约 1M / 384K'
+    configurable: [model, reasoning_effort, fallback_model, budget, turns, base_url, api_key, connection_settings]
+    suitable_blueprints: [implementer, research-assistant, test-assistant, lightweight-coordinator]
+  - id: agent.opencode
+    name: OpenCode
+    version: v1.18.11
+    runtime_status: 未固定 variant；主模型与 small_model 为 DeepSeek V4 Flash
+    default_model: deepseek/deepseek-v4-flash
+    models_overview: [DeepSeek V4 Flash, DeepSeek V4 Pro, DeepSeek Chat, DeepSeek Reasoner]
+    reasoning_levels: [high, max]
+    context: '四项均约 1M / 384K'
+    configurable: [model, small_model, variants, reasoning_effort, thinking_config, request_headers, request_body, model_id, base_url, timeout]
+    suitable_blueprints: [backend-implementer, script-task-runner, tester]
+  - id: agent.pi
+    name: Pi
+    version: v0.8.30
+    runtime_status: 未固定模型；DeepSeek 目录已载入
+    default_model: null
+    models_overview: [DeepSeek V4 Flash, DeepSeek V4 Pro]
+    reasoning_levels: [off, minimal, low, medium, high, max]
+    context: '两项均约 1M / 384K'
+    configurable: [provider, model_catalog, model, thinking, default_thinking_level, thinking_budgets, compaction, retry]
+    suitable_blueprints: [lightweight-researcher, task-decomposition-assistant, test-assistant]
+  - id: agent.github-copilot-cli
+    name: GitHub Copilot CLI
+    version: v1.0.73
+    runtime_status: 未保存固定模型配置；本地实际默认显示 Claude Haiku 4.5
+    default_model: Auto
+    models_overview: [Auto, Claude Sonnet 4.6, Claude Haiku 4.5, GPT-5.4, GPT-5.3 Codex, Gemini 3.1 Pro, Gemini 3.5 Flash, Gemini 3.6 Flash, Mai-Codex]
+    reasoning_levels: [none, minimal, low, medium, high, xhigh, max]
+    context: '随账户和模型选择；Claude 4.6 / Gemini 3.x 最大约 1M'
+    configurable: [model, reasoning_effort, model_catalog, long_context_summaries, experimental_features, subagents, byok_provider]
+    suitable_blueprints: [code-implementer, code-reviewer, tester, github-collaboration-assistant]
+  - id: agent.reasonix
+    name: Reasonix
+    version: v1.19.1
+    runtime_status: 完全访问已启用；Flash 已实际调用成功
+    default_model: DeepSeek V4 Flash
+    models_overview: [DeepSeek V4 Flash]
+    reasoning_levels: [disabled, low, high, max]
+    context: '约 1M / 384K'
+    configurable: [model, reasoning_effort, max_steps, temperature, context_window, soft_compact_ratio, tool_result_ratio, compaction_strategy, base_url, account_settings]
+    suitable_blueprints: [multi_step_implementer, test_runner, debugging-assistant]
+  - id: agent.cursor-agent
+    name: Cursor Agent
+    version: null
+    runtime_status: 当前为 Auto / current / default
+    default_model: Auto
+    models_overview: [Auto, GPT 系列, Claude 系列, Gemini 系列, Grok 系列, Kimi 系列, Composer]
+    reasoning_levels: [none, minimal, low, medium, high, xhigh, max, Fast, Thinking]
+    context: '由模型与模式决定；截图列出多款模型约 1M 上下文'
+    configurable: [model, mode, auto_selection, context, reasoning_effort, fast_mode, model_specific_options]
+    suitable_blueprints: [frontend-implementer, fullstack-implementer, code-reviewer, rapid-prototyper]
+  - id: agent.grok-build
+    name: Grok Build
+    version: v0.21.18
+    runtime_status: 运行方 user ID 已配置
+    default_model: Grok 4.5
+    models_overview: [Grok 4.5]
+    reasoning_levels: [low, medium, high]
+    context: '约 500000 输入；输出上限截图未公开'
+    configurable: [model, reasoning_effort, temperature, top_p, max_completion, auto_compact_threshold, base_url, headers, retries, idle_timeout]
+    suitable_blueprints: [prototype-implementer, product-exploration-assistant, independent-problem-solver]
+  - id: agent.antigravity
+    name: Antigravity
+    version: v1.1.9
+    runtime_status: 本地实际目录加载
+    default_model: Gemini 3.6 Flash High
+    models_overview: [Gemini 3.6 Flash, Gemini 3.5 Flash, Gemini 3.1 Pro, Claude Sonnet 4.6, Claude Opus 4.6, GPT-OSS-120B]
+    reasoning_levels: [low, medium, high]
+    context: 'Gemini 3.x：约 1048576 / 65536；Sonnet 4.6：约 1M / 64K；Opus 4.6：约 1M / 128K；GPT-OSS-120B：约 131072 / 131072'
+    configurable: [model, reasoning_effort, max_output, context_compaction_strategy, model_specific_options]
+    suitable_blueprints: [model-evaluator, architecture-adviser, implementer, reviewer]

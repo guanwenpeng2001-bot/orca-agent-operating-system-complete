@@ -1,0 +1,6 @@
+id: skill-category.security
+known_source_assets: [skill.addy.security-hardening, skill.addy.code-review-quality]
+granular_uses: [security weakness review, hardening gaps, dependency/configuration review]
+inheritable_roles: [security-reviewer, backend-reviewer, release-reviewer, code-reviewer]
+dependencies_installation: Requires source, dependency manifests, and configuration read context; install individual folders only.
+runtime_verification: Required.

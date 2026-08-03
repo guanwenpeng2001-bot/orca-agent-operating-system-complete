@@ -1,0 +1,6 @@
+id: skill-category.orchestration
+known_source_assets: [skill.obra.writing-plans, skill.obra.subagent-development]
+granular_uses: [implementation planning, bounded delegation, report integration]
+inheritable_roles: [program-coordinator, professional-coordinator, solution-architect]
+dependencies_installation: Install the cited skill folders through their documented compatible installer; delegated-agent runtime and task handoff are required.
+runtime_verification: Required; catalog listing does not prove the skills are installed.

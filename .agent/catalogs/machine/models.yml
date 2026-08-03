@@ -1,0 +1,225 @@
+catalog:
+  name: 模型资产目录
+  source: 用户提供的本机“智能体 CLI・模型能力与参数总览”截图
+  verified_at: 2026-08-03
+  timezone: Asia/Shanghai
+  notes:
+    - 仅记录截图明确可见的信息；不安装、不配置、不调用模型。
+    - 以模型族去重；不同智能体宿主可提供不同订阅、参数、上下文和可用性。
+models:
+  - id: model.openai.gpt-5-6-sol
+    name: GPT-5.6 Sol
+    model_identifiers: [GPT-5.6 Sol]
+    available_via_agents: [Codex]
+    reasoning_effort: [none, low, medium, high, xhigh, max]
+    context: "GPT-5.6: 1,050,000 / 128,000"
+    parameter_compatibility: [model, model_reasoning_effort, plan_mode_reasoning_effort, model_verbosity, model_reasoning_summary, model_context_window, auto_context_window, service_tier]
+    pricing_or_subscription: "$5 / $30 / 1M（输入 / 输出）"
+    suitable_roles: [program-coordinator, solution-architect, implementation-engineer, main-baseline-reviewer]
+  - id: model.openai.gpt-5-6-terra
+    name: GPT-5.6 Terra
+    model_identifiers: [GPT-5.6 Terra]
+    available_via_agents: [Codex, Cursor-Agent]
+    reasoning_effort: [none, low, medium, high, xhigh, max]
+    context: "GPT-5.6: 1,050,000 / 128,000（Codex 截图）"
+    parameter_compatibility: [model, reasoning_effort, context_window, auto_context_window]
+    pricing_or_subscription: "$2.5 / $15 / 1M（Codex 截图）"
+    suitable_roles: [professional-coordinator, backend-implementer, integration-reviewer]
+  - id: model.openai.gpt-luna
+    name: GPT Luna
+    model_identifiers: [GPT Luna]
+    available_via_agents: [Codex]
+    reasoning_effort: [none, low, medium, high, xhigh, max]
+    context: null
+    parameter_compatibility: [model, reasoning_effort, verbosity, context_window]
+    pricing_or_subscription: "$1 / $6 / 1M"
+    suitable_roles: [implementation-engineer, technical-researcher, test-engineer]
+  - id: model.openai.gpt-5-5
+    name: GPT-5.5
+    model_identifiers: [GPT-5.5]
+    available_via_agents: [Codex, Cursor-Agent]
+    reasoning_effort: [none, low, medium, high, xhigh, max]
+    context: null
+    parameter_compatibility: [model, reasoning_effort, context_window]
+    pricing_or_subscription: null
+    suitable_roles: [solution-architect, implementation-engineer, code-reviewer]
+  - id: model.openai.gpt-5-4
+    name: GPT-5.4
+    model_identifiers: [GPT-5.4]
+    available_via_agents: [Codex, GitHub-Copilot-CLI, Cursor-Agent]
+    reasoning_effort: [none, minimal, low, medium, high, xhigh, max]
+    context: "GitHub Copilot CLI：由宿主决定；支持模型可选上下文"
+    parameter_compatibility: [model, effort, context, agent]
+    pricing_or_subscription: "订阅或额度可用；截图未列单价"
+    suitable_roles: [implementation-engineer, code-reviewer, task-coordinator]
+  - id: model.openai.gpt-5-4-mini
+    name: GPT-5.4 mini
+    model_identifiers: [GPT-5.4 mini]
+    available_via_agents: [Codex, Cursor-Agent]
+    reasoning_effort: [none, low, medium, high, xhigh, max]
+    context: null
+    parameter_compatibility: [model, reasoning_effort, context_window]
+    pricing_or_subscription: null
+    suitable_roles: [implementation-engineer, test-engineer, documentation-engineer]
+  - id: model.openai.gpt-5-4-nano
+    name: GPT-5.4 nano
+    model_identifiers: [GPT-5.4 nano]
+    available_via_agents: [Codex, Cursor-Agent]
+    reasoning_effort: [none, low, medium, high, xhigh, max]
+    context: null
+    parameter_compatibility: [model, reasoning_effort, context_window]
+    pricing_or_subscription: null
+    suitable_roles: [quality-assistant, documentation-engineer, test-engineer]
+  - id: model.openai.gpt-5-3-codex
+    name: GPT-5.3 Codex
+    model_identifiers: [GPT-5.3 Codex, GPT-5.3 Codex Spark]
+    available_via_agents: [Codex, GitHub-Copilot-CLI, Cursor-Agent]
+    reasoning_effort: [none, minimal, low, medium, high, xhigh, max]
+    context: "GitHub Copilot CLI：由宿主决定"
+    parameter_compatibility: [model, effort, context, agent]
+    pricing_or_subscription: "订阅或额度标识；截图未列单价"
+    suitable_roles: [implementation-engineer, refactoring-engineer, code-reviewer]
+  - id: model.anthropic.claude-opus
+    name: Claude Opus
+    model_identifiers: [Claude Opus 5, Claude Opus 4.8]
+    available_via_agents: [Claude-Code, GitHub-Copilot-CLI, Cursor-Agent]
+    reasoning_effort: [low, medium, high, xhigh, max]
+    context: "Claude Code：Opus 5 为 1M / 128K"
+    parameter_compatibility: [model, effort, fallback_model, max_budget_usd, compact]
+    pricing_or_subscription: "Claude Code：Opus 5 $5 / $25 / 1M"
+    suitable_roles: [program-coordinator, solution-architect, code-reviewer, security-reviewer]
+  - id: model.anthropic.claude-sonnet
+    name: Claude Sonnet
+    model_identifiers: [Claude Sonnet 5, Claude Sonnet 4.6]
+    available_via_agents: [Claude-Code, GitHub-Copilot-CLI, Cursor-Agent]
+    reasoning_effort: [low, medium, high, xhigh, max]
+    context: "Claude Code：Sonnet 5 为 1M / 128K"
+    parameter_compatibility: [model, effort, fallback_model, max_budget_usd, compact]
+    pricing_or_subscription: "Claude Code：Sonnet 5 $2 / $10 / 1M；Copilot：订阅 / AI credits"
+    suitable_roles: [professional-coordinator, implementation-engineer, code-reviewer, technical-researcher]
+  - id: model.anthropic.claude-haiku
+    name: Claude Haiku
+    model_identifiers: [Claude Haiku 4.5]
+    available_via_agents: [Claude-Code, GitHub-Copilot-CLI]
+    reasoning_effort: [low, medium, high, xhigh, max]
+    context: "Claude Code：200K / 64K"
+    parameter_compatibility: [model, effort, fallback_model, compact]
+    pricing_or_subscription: "$1 / $5 / 1M；Copilot：订阅 / AI credits"
+    suitable_roles: [test-engineer, documentation-engineer, task-triage]
+  - id: model.anthropic.claude-fable
+    name: Claude Fable 5
+    model_identifiers: [Claude Fable 5]
+    available_via_agents: [Claude-Code]
+    reasoning_effort: [low, medium, high, xhigh, max]
+    context: "1M / 128K"
+    parameter_compatibility: [model, effort, fallback_model, max_budget_usd, compact]
+    pricing_or_subscription: "$10 / $50 / 1M"
+    suitable_roles: [solution-architect, program-coordinator]
+  - id: model.deepseek.v4-flash
+    name: DeepSeek V4 Flash
+    model_identifiers: [DeepSeek V4 Flash]
+    available_via_agents: [OpenClaude, OpenCode, Pi, Reasonix]
+    reasoning_effort: [off, disabled, minimal, low, medium, high, max]
+    context: "1M / 384K"
+    parameter_compatibility: [model, effort, thinking, fallback_model, context_window]
+    pricing_or_subscription: "$0.14 / $0.28 / 1M"
+    suitable_roles: [implementation-engineer, technical-researcher, test-engineer, task-coordinator]
+  - id: model.deepseek.v4-pro
+    name: DeepSeek V4 Pro
+    model_identifiers: [DeepSeek V4 Pro]
+    available_via_agents: [OpenClaude, OpenCode, Pi]
+    reasoning_effort: [off, minimal, low, medium, high, max]
+    context: "1M / 384K"
+    parameter_compatibility: [model, effort, thinking, fallback_model, context_window]
+    pricing_or_subscription: "$0.435 / $0.87 / 1M"
+    suitable_roles: [solution-architect, implementation-engineer, code-reviewer]
+  - id: model.deepseek.chat
+    name: DeepSeek Chat
+    model_identifiers: [DeepSeek Chat]
+    available_via_agents: [OpenClaude, OpenCode]
+    reasoning_effort: [low, medium, high, max]
+    context: null
+    parameter_compatibility: [model, effort, context_window]
+    pricing_or_subscription: "$0.14 / $0.28 / 1M"
+    suitable_roles: [product-manager, documentation-engineer, task-coordinator]
+  - id: model.deepseek.reasoner
+    name: DeepSeek Reasoner
+    model_identifiers: [DeepSeek Reasoner]
+    available_via_agents: [OpenClaude, OpenCode]
+    reasoning_effort: [low, medium, high, max]
+    context: null
+    parameter_compatibility: [model, thinking_toggle, effort, context_window]
+    pricing_or_subscription: "$0.14 / $0.28 / 1M"
+    suitable_roles: [solution-architect, problem-diagnosis, technical-researcher]
+  - id: model.google.gemini-3
+    name: Gemini 3.x
+    model_identifiers: [Gemini 3.1 Pro, Gemini 3.5 Flash, Gemini 3.6 Flash]
+    available_via_agents: [GitHub-Copilot-CLI, Cursor-Agent, Antigravity]
+    reasoning_effort: [none, minimal, low, medium, high, xhigh, max]
+    context: "Antigravity：Gemini 3.x 1,048,576 / 65,536；Copilot：部分模型最高约 1M"
+    parameter_compatibility: [model, effort, context_window]
+    pricing_or_subscription: "Copilot：订阅 / AI credits；Antigravity：截图未列单价"
+    suitable_roles: [technical-researcher, long-context-analyst, implementation-engineer, code-reviewer]
+  - id: model.xai.grok-4-5
+    name: Grok 4.5
+    model_identifiers: [Grok 4.5]
+    available_via_agents: [Cursor-Agent, Grok-Build]
+    reasoning_effort: [low, medium, high, xhigh, max]
+    context: "Grok Build：500,000 / 未公开"
+    parameter_compatibility: [model, reasoning_effort, temperature, top_p, max_completion_tokens, context_window]
+    pricing_or_subscription: null
+    suitable_roles: [solution-architect, implementation-engineer, long-context-analyst]
+  - id: model.moonshot.kimi-k3
+    name: Kimi
+    model_identifiers: [Kimi K3, Kimi K2.7]
+    available_via_agents: [Cursor-Agent]
+    reasoning_effort: [none, minimal, low, medium, high, xhigh, max]
+    context: null
+    parameter_compatibility: [model, auto, context_window, effort, fast]
+    pricing_or_subscription: null
+    suitable_roles: [implementation-engineer, technical-researcher, code-reviewer]
+  - id: model.zhipu.glm-5
+    name: GLM-5
+    model_identifiers: [GLM-5]
+    available_via_agents: [Cursor-Agent]
+    reasoning_effort: [none, minimal, low, medium, high, xhigh, max]
+    context: null
+    parameter_compatibility: [model, auto, context_window, effort, fast]
+    pricing_or_subscription: null
+    suitable_roles: [implementation-engineer, code-understanding, code-reviewer]
+  - id: model.alibaba.qwen-3-5
+    name: Qwen 3.5 Flash
+    model_identifiers: [Qwen 3.5 Flash]
+    available_via_agents: [Cursor-Agent]
+    reasoning_effort: [none, minimal, low, medium, high, xhigh, max]
+    context: null
+    parameter_compatibility: [model, auto, context_window, effort, fast]
+    pricing_or_subscription: null
+    suitable_roles: [implementation-engineer, test-engineer, documentation-engineer]
+  - id: model.openai.gpt-oss-120b
+    name: GPT-OSS-120B
+    model_identifiers: [GPT-OSS-120B]
+    available_via_agents: [Antigravity]
+    reasoning_effort: [low, medium, high]
+    context: "131,072 / 131,072"
+    parameter_compatibility: [model, effort_level, context]
+    pricing_or_subscription: null
+    suitable_roles: [implementation-engineer, test-engineer]
+  - id: model.github.mai-codex
+    name: MAI-Codex
+    model_identifiers: [MAI-Codex]
+    available_via_agents: [GitHub-Copilot-CLI]
+    reasoning_effort: [none, minimal, low, medium, high, max]
+    context: "宿主决定"
+    parameter_compatibility: [model, effort, context, agent]
+    pricing_or_subscription: "订阅 / AI credits；截图未列单价"
+    suitable_roles: [implementation-engineer, code-reviewer]
+  - id: model.cursor.composer-1
+    name: Composer 1
+    model_identifiers: [Composer 1]
+    available_via_agents: [Cursor-Agent]
+    reasoning_effort: [none, minimal, low, medium, high, xhigh, max]
+    context: null
+    parameter_compatibility: [model, auto, context_window, effort, fast]
+    pricing_or_subscription: null
+    suitable_roles: [implementation-engineer, collaboration-agent]

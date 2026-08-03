@@ -1,0 +1,6 @@
+id: model-policy.coordinator
+primary: {agent: agent.codex, model: model.openai.gpt-5-6-terra, reasoning: high}
+fallback: {agent: agent.claude-code, model: model.anthropic.claude-sonnet, reasoning: high}
+selection: 跨任务拆分、依赖和专业集成优先质量与上下文。
+switch_rule: 宿主或模型不可用时使用回退；两者不可用则暂停并交上级。
+roles: [program-coordinator, contracts-coordinator, frontend-coordinator, backend-coordinator]

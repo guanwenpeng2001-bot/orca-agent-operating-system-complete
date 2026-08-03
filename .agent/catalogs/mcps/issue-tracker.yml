@@ -1,0 +1,6 @@
+id: mcp-category.issue-tracker
+known_source_assets: [atlassian-official, notion-official, sentry-official]
+granular_uses: [requirements lookup, knowledge search, project status, incident and error investigation]
+inheritable_roles: [product-manager, program-coordinator, technical-researcher, incident-analyst]
+dependencies_installation: Requires the relevant SaaS account, granted resources, network access, and source-described connection method.
+runtime_verification: Required; no project workspace is assumed connected.

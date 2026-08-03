@@ -1,0 +1,7 @@
+id: pack.backend-delivery
+purpose: 后端服务实现、测试与契约验证
+inherits: [inherit.base-agent, inherit.git-contributor, inherit.code-implementation, inherit.quality-assurance]
+assets: [skill.addy.testing, skill.obra.test-driven-development, tool.git-worktree, tool.search-ripgrep, tool.structural-search-ast-grep, tool.test-vitest, dbhub-bytebase, context7-upstash]
+load_order: [contract, service-baseline, tests, implementation, verification]
+outputs: [backend-change, test-evidence, handoff]
+roles: [backend-coordinator, implementation-engineer, test-engineer]

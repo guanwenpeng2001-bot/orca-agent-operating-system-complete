@@ -1,0 +1,6 @@
+id: agent-category.github-copilot
+known_source_assets: [agent.github-copilot-cli]
+granular_uses: [code implementation, code review, test assistance, GitHub collaboration]
+inheritable_roles: [implementation-engineer, code-reviewer, test-engineer, github-collaboration-assistant]
+dependencies_installation: GitHub Copilot CLI installation and active account/subscription or credits.
+runtime_verification: Required; selected model, model credits, repository access and CLI availability vary by host.

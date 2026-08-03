@@ -1,0 +1,13 @@
+catalog: skill-categories
+source_index: ../machine/skills.yml
+selection_rule: Select by concrete engineering task and role; verify installation and host compatibility at runtime.
+members:
+  - {file: orchestration.yml, reason: planning and bounded subagent coordination}
+  - {file: git-and-worktrees.yml, reason: GitHub CI and review follow-up}
+  - {file: frontend.yml, reason: web usability and frontend delivery}
+  - {file: backend.yml, reason: implementation and defect isolation}
+  - {file: database.yml, reason: data/model operations currently represented by HF CLI only; runtime verification required}
+  - {file: testing.yml, reason: test design, TDD, debugging}
+  - {file: security.yml, reason: hardening and quality review}
+  - {file: research.yml, reason: architecture and technical research}
+  - {file: documentation.yml, reason: plans and reviewable written handoffs}

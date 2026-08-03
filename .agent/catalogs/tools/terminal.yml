@@ -1,0 +1,6 @@
+id: tool-category.terminal
+known_source_assets: [tool.git-worktree, tool.hooks-pre-commit, tool.search-ripgrep]
+granular_uses: [repository status, quality hook execution, scoped search]
+inheritable_roles: [implementation-engineer, test-engineer, professional-coordinator]
+dependencies_installation: Requires installed native commands and project-supported hooks/configuration.
+runtime_verification: Required; commands may be absent or configured differently on each host.

@@ -1,0 +1,82 @@
+blueprints:
+  - id: blueprint.program-coordinator
+    role: role.program-coordinator
+    inherits: [inherit.base-agent, inherit.coordination, inherit.integration]
+    model_policy: model-policy.program
+    packs: [pack.orchestration, pack.product-discovery, pack.architecture, pack.integration-release]
+    workflow: workflow.feature-delivery
+  - id: blueprint.product-adviser
+    role: role.product-manager
+    inherits: [inherit.base-agent, inherit.advisory]
+    model_policy: model-policy.coordination
+    packs: [pack.product-discovery]
+    workflow: workflow.discovery
+  - id: blueprint.research-adviser
+    role: role.technical-researcher
+    inherits: [inherit.base-agent, inherit.advisory]
+    model_policy: model-policy.implementation
+    packs: [pack.product-discovery]
+    workflow: workflow.discovery
+  - id: blueprint.architecture-adviser
+    role: role.solution-architect
+    inherits: [inherit.base-agent, inherit.advisory]
+    model_policy: model-policy.architecture
+    packs: [pack.architecture, pack.contracts]
+    workflow: workflow.architecture
+  - id: blueprint.security-license-adviser
+    role: role.security-license-adviser
+    inherits: [inherit.base-agent, inherit.read-only-review]
+    model_policy: model-policy.review
+    packs: [pack.security-license]
+    workflow: workflow.discovery
+  - id: blueprint.contracts-coordinator
+    role: role.specialist-coordinator
+    domain: contracts
+    inherits: [inherit.base-agent, inherit.coordination, inherit.integration]
+    model_policy: model-policy.coordination
+    packs: [pack.orchestration, pack.contracts, pack.quality-review]
+    workflow: workflow.specialist-delivery
+  - id: blueprint.backend-coordinator
+    role: role.specialist-coordinator
+    domain: backend
+    inherits: [inherit.base-agent, inherit.coordination, inherit.integration]
+    model_policy: model-policy.coordination
+    packs: [pack.orchestration, pack.backend-delivery, pack.quality-review]
+    workflow: workflow.specialist-delivery
+  - id: blueprint.frontend-coordinator
+    role: role.specialist-coordinator
+    domain: frontend
+    inherits: [inherit.base-agent, inherit.coordination, inherit.integration]
+    model_policy: model-policy.coordination
+    packs: [pack.orchestration, pack.frontend-delivery, pack.quality-review]
+    workflow: workflow.specialist-delivery
+  - id: blueprint.implementer
+    role: role.implementation-engineer
+    inherits: [inherit.base-agent, inherit.implementation]
+    model_policy: model-policy.implementation
+    packs: [pack.frontend-delivery, pack.backend-delivery]
+    workflow: workflow.task-delivery
+  - id: blueprint.code-reviewer
+    role: role.code-reviewer
+    inherits: [inherit.base-agent, inherit.read-only-review]
+    model_policy: model-policy.review
+    packs: [pack.quality-review]
+    workflow: workflow.task-review
+  - id: blueprint.test-engineer
+    role: role.test-engineer
+    inherits: [inherit.base-agent, inherit.testing]
+    model_policy: model-policy.testing
+    packs: [pack.frontend-delivery, pack.backend-delivery, pack.quality-review]
+    workflow: workflow.task-test
+  - id: blueprint.security-reviewer
+    role: role.security-reviewer
+    inherits: [inherit.base-agent, inherit.read-only-review]
+    model_policy: model-policy.review
+    packs: [pack.security-license]
+    workflow: workflow.task-security
+  - id: blueprint.main-baseline-reviewer
+    role: role.main-baseline-reviewer
+    inherits: [inherit.base-agent, inherit.read-only-review]
+    model_policy: model-policy.program
+    packs: [pack.quality-review, pack.security-license, pack.integration-release]
+    workflow: workflow.main-release

@@ -1,0 +1,6 @@
+id: skill-category.backend
+known_source_assets: [skill.obra.test-driven-development, skill.obra.systematic-debugging, skill.addy.testing]
+granular_uses: [minimal verified implementation, defect isolation, service test design]
+inheritable_roles: [backend-implementer, implementation-engineer, test-engineer]
+dependencies_installation: Requires isolated task worktree, reproducible environment, and project test runner; install source folders as documented.
+runtime_verification: Required.

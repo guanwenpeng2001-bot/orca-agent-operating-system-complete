@@ -1,0 +1,6 @@
+id: tool-category.browser
+known_source_assets: [tool.browser-playwright]
+granular_uses: [browser automation, interaction validation, end-to-end tests]
+inheritable_roles: [frontend-implementer, test-engineer, acceptance-engineer]
+dependencies_installation: Node.js and browser runtimes; use package/project dependency installation per source.
+runtime_verification: Required; target application must be runnable and test environment available.

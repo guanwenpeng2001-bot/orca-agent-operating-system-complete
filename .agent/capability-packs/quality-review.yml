@@ -1,0 +1,7 @@
+id: pack.quality-review
+purpose: 只读代码质量审查和验证证据汇总
+inherits: [inherit.base-agent, inherit.read-only-analysis, inherit.quality-assurance]
+assets: [skill.addy.code-review-quality, skill.addy.testing, tool.git-worktree, tool.search-ripgrep, tool.structural-search-ast-grep, tool.lint-eslint, tool.sast-semgrep, github-official]
+load_order: [baseline-diff, automated-checks, manual-review, report]
+outputs: [code-review-report, quality-conclusion]
+roles: [code-reviewer, main-baseline-reviewer, test-engineer]

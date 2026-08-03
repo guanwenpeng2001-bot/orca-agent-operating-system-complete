@@ -1,0 +1,6 @@
+id: inherit.security-sensitive
+purpose: 对认证、数据、依赖和配置变更采取专项审慎行为
+behaviors: [识别敏感面, 检查秘密与依赖, 提供缓解建议, 阻塞高严重发现]
+output_contract: [发现, 影响, 证据, 缓解, 阻塞结论]
+failure_handling: 授权或许可证判断升级人工。
+applicable_roles: [security-license-adviser, security-reviewer]

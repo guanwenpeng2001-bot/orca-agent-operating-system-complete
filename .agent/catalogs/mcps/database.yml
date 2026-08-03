@@ -1,0 +1,6 @@
+id: mcp-category.database
+known_source_assets: [supabase-official, dbhub-bytebase, google-cloud-official]
+granular_uses: [schema browsing, database queries, API-contract design, Cloud SQL collaboration]
+inheritable_roles: [contracts-coordinator, backend-implementer, backend-reviewer, test-engineer]
+dependencies_installation: Requires target database/project connectivity and source-described MCP setup; credentials are supplied outside this repository.
+runtime_verification: Required; operations follow the active database/project account scope.

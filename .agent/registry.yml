@@ -1,0 +1,36 @@
+schema_version: 1
+system: agent-driven-development
+entrypoint:
+  blueprint: blueprint.program-coordinator
+  workflow: workflow.feature-delivery
+  template: template.task-intake
+catalogs:
+  skills: catalogs/machine/skills.yml
+  mcps: catalogs/machine/mcps.yml
+  tools: catalogs/machine/tools.yml
+  agents: catalogs/machine/agents.yml
+  models: catalogs/machine/models.yml
+catalog_groups:
+  skills: catalogs/skills/index.yml
+  mcps: catalogs/mcps/index.yml
+  tools: catalogs/tools/index.yml
+  agents: catalogs/agents/index.yml
+  models: catalogs/models/index.yml
+components:
+  roles: roles/catalog.yml
+  inheritance: capability-inheritance/catalog.yml
+  packs: capability-packs/catalog.yml
+  blueprints: agents/blueprints.yml
+  model_policies: model-policies/catalog.yml
+  workflows: workflows/catalog.yml
+  governance: policies/governance.yml
+  templates: templates/index.yml
+  validation: validation/feature-delivery-simulation.md
+human_guides:
+  system_handbook: docs/system-handbook.md
+  asset_governance: docs/asset-governance-and-selection.md
+  delivery_acceptance: docs/delivery-and-acceptance-guide.md
+  agent_operations: runbooks/agent-operations.md
+  environment_collaboration: runbooks/environment-collaboration.md
+  complete_delivery_example: examples/complete-delivery-walkthrough.md
+delivery_path: task-child -> specialist-coordinator -> program-coordinator -> main-baseline-review -> human-confirmation -> github

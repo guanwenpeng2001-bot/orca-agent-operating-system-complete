@@ -1,0 +1,11 @@
+id: blueprint.database-implementer
+role: role.implementation-engineer
+inherits: [inherit.base-agent, inherit.git-contributor, inherit.code-implementation]
+model_policy: model-policy.implementation
+packs: [pack.database-and-contracts, pack.backend-delivery]
+workflow: workflow.task-delivery
+inputs: [task-handoff, migration-plan, task-worktree]
+outputs: [migration-change, contract-evidence, task-handoff]
+children: []
+scope: single-database-task-worktree
+failure_handling: Missing database access is reported as unverified, never assumed passed.

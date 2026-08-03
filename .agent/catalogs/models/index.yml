@@ -1,0 +1,8 @@
+catalog: model-categories
+source_index: ../machine/models.yml
+selection_rule: Select through a blueprint model policy; confirm the model is exposed by the chosen agent and account at runtime.
+members:
+  - {file: reasoning.yml, reason: architectural and coordinator reasoning}
+  - {file: coding.yml, reason: implementation and refactoring}
+  - {file: review.yml, reason: code and security review}
+  - {file: lightweight.yml, reason: triage, documentation and cost-sensitive work}

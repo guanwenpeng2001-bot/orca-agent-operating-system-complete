@@ -1,0 +1,6 @@
+id: tool-category.testing
+known_source_assets: [tool.test-vitest, tool.lint-eslint, tool.hooks-pre-commit, tool.sast-semgrep]
+granular_uses: [unit tests, linting, hook-based quality checks, static analysis]
+inheritable_roles: [implementation-engineer, test-engineer, code-reviewer, security-reviewer]
+dependencies_installation: Project language/runtime and relevant configuration; install each tool using its source-documented method.
+runtime_verification: Required; test scripts and rule sets are repository-specific.

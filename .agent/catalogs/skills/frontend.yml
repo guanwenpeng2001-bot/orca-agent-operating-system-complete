@@ -1,0 +1,6 @@
+id: skill-category.frontend
+known_source_assets: [skill.vercel.web-design-guidelines, skill.addy.testing]
+granular_uses: [web usability, accessibility guidance, frontend validation]
+inheritable_roles: [frontend-implementer, frontend-reviewer, ui-ux-adviser, test-engineer]
+dependencies_installation: Requires frontend source and runnable web application; install cited folders according to source instructions.
+runtime_verification: Required; no frontend skill is assumed installed.

@@ -1,0 +1,118 @@
+skills:
+  - id: skill.openai.gh-fix-ci
+    name: GitHub Actions CI repair
+    source: https://github.com/openai/skills/tree/main/skills/.curated/gh-fix-ci
+    granular_task: Diagnose and repair failing GitHub Actions checks.
+    inheritable_roles: [ci-specialist, release-engineer, main-baseline-reviewer]
+    dependencies: [github-cli, actions-access]
+    license: Per-skill LICENSE.txt; verify before use.
+    installation: Install named curated skill with Codex Skill Installer, or copy only its folder.
+    maintenance_recognition: OpenAI-maintained; ~24k stars; active Jul 2026.
+  - id: skill.openai.gh-address-comments
+    name: PR review-comment handling
+    source: https://github.com/openai/skills/tree/main/skills/.curated/gh-address-comments
+    granular_task: Triage actionable pull-request feedback and prepare fixes.
+    inheritable_roles: [pr-follow-up-engineer, code-review-coordinator]
+    dependencies: [github-cli, pull-request-access, issue-access]
+    license: Per-skill LICENSE.txt; verify before use.
+    installation: Install named curated skill with Codex Skill Installer, or copy only its folder.
+    maintenance_recognition: OpenAI-maintained; ~24k stars; active Jul 2026.
+  - id: skill.addy.code-review-quality
+    name: Code review and quality
+    source: https://github.com/addyosmani/agent-skills/tree/main/skills/code-review-and-quality
+    granular_task: Review correctness, readability, architecture, security, performance, and test adequacy.
+    inheritable_roles: [code-reviewer, main-baseline-reviewer, professional-coordinator]
+    dependencies: [task-branch-read-access, baseline-branch-read-access, test-results]
+    license: MIT
+    installation: Copy or install only this skill folder.
+    maintenance_recognition: Production-focused; ~81k stars; active Jul 2026.
+  - id: skill.addy.security-hardening
+    name: Security and hardening
+    source: https://github.com/addyosmani/agent-skills/tree/main/skills/security-and-hardening
+    granular_task: Check code and dependencies for security weaknesses and hardening gaps.
+    inheritable_roles: [security-reviewer, backend-reviewer, release-reviewer]
+    dependencies: [source-read-access, dependency-manifests, configuration-read-access]
+    license: MIT
+    installation: Copy or install only this skill folder.
+    maintenance_recognition: Production-focused; ~81k stars; active Jul 2026.
+  - id: skill.addy.architecture
+    name: Software architecture review
+    source: https://github.com/addyosmani/agent-skills/tree/main/skills/architecture
+    granular_task: Assess module boundaries, dependency direction, coupling, and architectural fit.
+    inheritable_roles: [solution-architect, program-coordinator, technical-reviewer]
+    dependencies: [repository-structure, design-context]
+    license: MIT
+    installation: Copy or install only this skill folder.
+    maintenance_recognition: Production-focused; ~81k stars; active Jul 2026.
+  - id: skill.addy.testing
+    name: Test design and validation
+    source: https://github.com/addyosmani/agent-skills/tree/main/skills/testing
+    granular_task: Plan, implement, and assess automated tests and missing coverage.
+    inheritable_roles: [test-engineer, implementation-engineer, quality-coordinator]
+    dependencies: [project-test-runner, repository-test-conventions]
+    license: MIT
+    installation: Copy or install only this skill folder.
+    maintenance_recognition: Production-focused; ~81k stars; active Jul 2026.
+  - id: skill.obra.writing-plans
+    name: Writing implementation plans
+    source: https://github.com/obra/superpowers/tree/main/skills/writing-plans
+    granular_task: Turn a scoped change into an explicit, reviewable implementation plan.
+    inheritable_roles: [program-coordinator, professional-coordinator, solution-architect]
+    dependencies: [task-brief, repository-context]
+    license: MIT
+    installation: Install only this skill through Superpowers or a compatible installer.
+    maintenance_recognition: Widely used development methodology; ~265k stars; active Jul 2026.
+  - id: skill.obra.subagent-development
+    name: Subagent-driven development
+    source: https://github.com/obra/superpowers/tree/main/skills/subagent-driven-development
+    granular_task: Delegate bounded tasks to subagents and integrate reports.
+    inheritable_roles: [program-coordinator, professional-coordinator]
+    dependencies: [delegated-agent-runtime, task-handoff]
+    license: MIT
+    installation: Install only this skill through Superpowers or a compatible installer.
+    maintenance_recognition: Widely used development methodology; ~265k stars; active Jul 2026.
+  - id: skill.obra.systematic-debugging
+    name: Systematic debugging
+    source: https://github.com/obra/superpowers/tree/main/skills/systematic-debugging
+    granular_task: Reproduce, isolate, test, and verify a defect before a fix.
+    inheritable_roles: [implementation-engineer, test-engineer, incident-responder]
+    dependencies: [reproducible-environment, diagnostic-tools]
+    license: MIT
+    installation: Install only this skill through Superpowers or a compatible installer.
+    maintenance_recognition: Widely used development methodology; ~265k stars; active Jul 2026.
+  - id: skill.obra.test-driven-development
+    name: Test-driven development
+    source: https://github.com/obra/superpowers/tree/main/skills/test-driven-development
+    granular_task: Drive implementation from a failing test to a minimal verified change.
+    inheritable_roles: [implementation-engineer, test-engineer]
+    dependencies: [project-test-runner, isolated-task-worktree]
+    license: MIT
+    installation: Install only this skill through Superpowers or a compatible installer.
+    maintenance_recognition: Widely used development methodology; ~265k stars; active Jul 2026.
+  - id: skill.vercel.web-design-guidelines
+    name: Web design guidelines
+    source: https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines
+    granular_task: Apply design, usability, accessibility, and frontend quality guidance.
+    inheritable_roles: [frontend-implementer, frontend-reviewer, ui-ux-adviser]
+    dependencies: [frontend-source, runnable-web-application]
+    license: Verify individual skill license before use.
+    installation: Install with npx skills, or copy only its folder.
+    maintenance_recognition: Vercel official catalog; ~30k stars; active Jul 2026.
+  - id: skill.microsoft.github-actions-debugging
+    name: GitHub Actions failure debugging
+    source: https://github.com/MicrosoftDocs/Agent-Skills
+    granular_task: Diagnose failing GitHub Actions workflows with GitHub-aware tooling.
+    inheritable_roles: [ci-specialist, release-engineer]
+    dependencies: [github-mcp-or-equivalent, workflow-run-access]
+    license: Verify individual skill license before use.
+    installation: Copy the required skill folder into a compatible location.
+    maintenance_recognition: Microsoft open SKILL.md catalog; best with GitHub/Azure.
+  - id: skill.huggingface.hf-cli
+    name: Hugging Face CLI operations
+    source: https://github.com/huggingface/skills/tree/main/skills/hf-cli
+    granular_task: Manage models, datasets, repos, Spaces, jobs, and storage.
+    inheritable_roles: [ml-researcher, model-data-engineer, technical-researcher]
+    dependencies: [hugging-face-cli, credentials-for-protected-resources]
+    license: Verify individual skill license before use.
+    installation: Copy only this folder or use the repo plugin flow.
+    maintenance_recognition: Hugging Face official cross-agent catalog; ML/data only.
